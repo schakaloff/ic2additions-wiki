@@ -1,0 +1,11 @@
+{
+ "ic2:dust:32": "Пыль Края",
+ "ic2:dust:36": "Небольшая кучка алмазной пыли",
+ "ic2:dust:30": "Адская пыль",
+ "ic2:fluid_cell:ic2coolant": "Капсула с хладагентом",
+ "ic2:fluid_cell:ic2air": "Капсула с воздухом",
+ "forge:bucketfilled:0": "Ведро хладагента",
+ "ic2additions:californium252_nugget:0": "Самородок калифорния-252",
+ "ic2additions:neptunium239_rod:0": "Стержень нептуния-239",
+ "ic2additions:power_saver_upgrade:0": "item.power_saver_upgrade.name"
+}

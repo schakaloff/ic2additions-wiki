@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>/* hide the page for the moment it takes to put it in Russian, so English does not flash */
+    try { if ((localStorage.getItem('ic2a-lang') || (/^ru\b/i.test(navigator.language) ? 'ru' : 'en')) === 'ru') { const h = document.documentElement; h.className = 'translating'; setTimeout(() => { h.className = ''; }, 3000); } } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <title>Items · IC2Additions Wiki</title>
+</head>
+<body>
+  <header class="site">
+    <a class="site-name" href="./"><img src="/logo-wide.png" alt="IC2Additions Wiki" width="102" height="44"></a>
+    <nav aria-label="Main"><a href="./">Getting Started</a> <a href="machines.html">Machines</a> <a href="items.html" aria-current="page">Items</a> <a href="reactor.html">Reactor Planner</a></nav>
+  </header>
+  <main class="shell">
+    <section class="recipes">
+      <div class="recipes-head">
+        <div><h1 class="page-h">Items</h1><p class="count" id="count" aria-live="polite"></p></div>
+        <div class="tools">
+          <label class="search"><span class="sr-only">Search items</span>
+            <input id="q" type="search" placeholder="Search items" autocomplete="off"></label>
+        </div>
+      </div>
+      <nav class="jump" id="jump" aria-label="Sections"></nav>
+      <div id="sections"></div>
+      <p class="empty" id="empty" hidden>No item matches that search. Clear it to see every item.</p>
+    </section>
+  </main>
+  <footer class="site foot"><p>IC2 Additions items, plus a few IC2 uranium and MOX items so the nuclear lists are complete. Machines are on the Machines page. Items from IndustrialCraft 2 and Minecraft have their own pages too; open them from any recipe.</p></footer>
+  <script type="module" src="/src/pages/items.js"></script>
+</body>
+</html>

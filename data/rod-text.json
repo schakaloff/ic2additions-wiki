@@ -1,0 +1,28 @@
+{
+  "fuels": {
+    "thorium": "Thorium is the gentlest fuel: it gives the least EU per pulse and a normal rod outlasts uranium. Hull heat does not change its output, so run it cold.",
+    "uranium": "Uranium is IndustrialCraft 2's standard fuel. Hull heat does not change its output, so run it cold.",
+    "mox": "This is the mod's own mixed oxide fuel. On a cold hull it matches uranium, and it gives more as the hull gets hotter. It burns out in half the time of uranium.",
+    "neptunium": "Neptunium gives more as the hull gets hotter. At any hull heat, each pulse is worth a quarter more than a plutonium pulse.",
+    "plutonium": "Plutonium gives more as the hull gets hotter. Its output formula is the one IndustrialCraft 2 uses for its own MOX.",
+    "americium": "Americium gives more as the hull gets hotter. At any hull heat, each pulse is worth 1.2 times a plutonium pulse.",
+    "curium": "Curium gives more as the hull gets hotter. At any hull heat, each pulse is worth 1.5 times an americium pulse.",
+    "berkelium": "Berkelium gives more as the hull gets hotter. At any hull heat, each pulse is worth 1.7 times a curium pulse.",
+    "californium": "Californium is the strongest fuel. Even on a cold hull a pulse is worth 16 uranium pulses, and it gives more as the hull gets hotter."
+  },
+  "breeders": {
+    "lithium_rod": "A rod of lithium. The Breeding Reactor turns it into a Tritium Rod.",
+    "tritium_rod": "A rod holding 1,000 mB of tritium. The tritium can be drained out, which leaves an empty fuel rod.",
+    "thorium232_fuel_rod": "Thorium-232 gives no power as it is. The Breeding Reactor turns it into a thorium fuel rod.",
+    "thorium232_double_fuel_rod": "Two Thorium-232 rods joined together. The Breeding Reactor turns them into a dual thorium fuel rod.",
+    "thorium232_quad_fuel_rod": "Four Thorium-232 rods joined together. The Breeding Reactor turns them into a quad thorium fuel rod.",
+    "uranium233_rod": "An isotope rod for breeding and processing. It gives no power in a nuclear reactor.",
+    "uranium235_rod": "An isotope rod for breeding and processing. It gives no power in a nuclear reactor.",
+    "uranium238_rod": "An isotope rod for processing. It gives no power in a nuclear reactor.",
+    "neptunium237_rod": "An isotope rod for processing. It gives no power in a nuclear reactor.",
+    "neptunium239_rod": "An isotope rod. It gives no power in a nuclear reactor.",
+    "plutonium238_rod": "An isotope rod for breeding and processing. It gives no power in a nuclear reactor.",
+    "plutonium239_rod": "An isotope rod for breeding and processing. It gives no power in a nuclear reactor.",
+    "plutonium240_rod": "An isotope rod for breeding and processing. It gives no power in a nuclear reactor."
+  }
+}

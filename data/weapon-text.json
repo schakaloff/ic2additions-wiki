@@ -1,0 +1,34 @@
+{
+  "guns": {
+    "laser_rifle": {
+      "text": "A heavy single-shot rifle. Each shot is one long-range beam that hits very hard, followed by a pause.",
+      "fire": "Right-click fires one beam. It hits the first creature in its path and is stopped by blocks."
+    },
+    "automatic_laser_rifle": {
+      "text": "A rapid-fire rifle. Each beam is weaker than the LR-7's, but it fires again and again while you hold the button.",
+      "fire": "Hold right-click to keep firing. Each beam hits the first creature in its path and is stopped by blocks."
+    },
+    "laser_shotgun": {
+      "text": "A close-range laser shotgun. It fires a spread of beams at once, so it does the most damage when the target is near.",
+      "fire": "Right-click fires every pellet at once in a random spread. Pellets that hit the same creature add up, and blocks stop them."
+    }
+  },
+  "gunRules": [
+    "When the gun does not have enough energy for a shot, right-clicking reloads it from a charged magazine in your inventory.",
+    "You can also charge the gun itself like any other electric item.",
+    "A shot does not break blocks. Its damage counts as your own attack, so armor reduces it as usual.",
+    "Minecraft briefly protects a creature after it is hit, so very fast hits do not all count."
+  ],
+  "autoRule": "With no delay set, how fast it fires depends on how fast the game repeats a held right-click.",
+  "magText": "A magazine that stores energy for one gun. It lets you reload in the field without a charger.",
+  "magRules": [
+    "Right-click with the magazine to move its energy into the matching gun in your hands or inventory.",
+    "An empty gun also reloads from a charged magazine on its own when you try to fire.",
+    "Charge it like any other electric item. Empty magazines stack."
+  ],
+  "sabers": {
+    "advanced_saber": "An upgraded Nano-Saber: an energy blade that does heavy damage while switched on.",
+    "quantum_saber": "The strongest saber in the mod: more damage and much more energy storage than the Advanced Nano-Saber."
+  },
+  "saberCosts": { "hit": 400, "block": 80, "armorDrain": 2000, "turnOn": 16, "heldPerTick": 64, "carriedPerTick": 16, "nanoDrain": 48000, "quantumDrain": 300000 }
+}

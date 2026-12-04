@@ -1,0 +1,65 @@
+{
+  "keys": "Default keys: F turns a jetpack on and off, H switches hover, C changes the Molecular suit mode. IndustrialCraft 2's keys: Alt + M for night vision, Alt + X for the helmet display, Left Ctrl to boost. You can rebind them all in Controls.",
+  "shared": {
+    "nightvision": "Night vision: switch it with Alt + M. It uses 1 EU per tick. In bright light it blinds you.",
+    "hud": "Helmet display: Alt + X changes what it shows.",
+    "jetpack": "Jetpack: F turns it on and off, H switches hover. Holding the boost key flies faster and uses extra energy.",
+    "tools": "Can pass its charge to electric tools of the same energy tier or lower.",
+    "speed": "Fast walking: sprint on the ground or in water. It uses 1,000 EU every 10 ticks. IndustrialCraft 2 can be set to use the boost key instead of sprinting.",
+    "jump": "High jump: hold the boost key and jump. It uses 4,000 EU.",
+    "longFall": "Falls of up to 10 blocks cost nothing. Longer falls are cancelled for EU per extra block, equal to the EU per damage point.",
+    "shortFall": "Cancels falls shorter than 11 blocks, using energy for each block past the first 3.",
+    "quantumHelmet": ["Refills your air when it runs low (1,000 EU).", "Feeds you from Filled Tin Cans in your inventory when you are hungry (1,000 EU).", "Removes poison and radiation (10,000 EU per effect level) and wither (25,000 EU per level)."],
+    "everything": "Its damage protection also works against damage that normal armor cannot block.",
+    "radiation": "Radiation protection."
+  },
+  "sets": {
+    "nano": {
+      "name": "Nano Armor", "text": "The entry-level electric set. It protects you while it has charge and has no flight.",
+      "pieces": { "head": ["nightvision", "hud"], "chest": [], "legs": [], "feet": ["shortFall"] }
+    },
+    "advNano": {
+      "name": "Advanced Nano Armor", "text": "A stronger Nano set whose chestplate has a built-in jetpack.",
+      "pieces": { "head": ["nightvision"], "chest": ["jetpack", "tools"], "legs": ["tools"], "feet": ["shortFall", "tools"] },
+      "everyPiece": ["tools"]
+    },
+    "seraphim": {
+      "name": "Seraphim MK2 Armor", "text": "A flying set with strong protection and useful full-set bonuses. It does not protect against radiation.",
+      "pieces": { "head": ["nightvision"], "chest": ["jetpack"], "legs": [], "feet": [] },
+      "everyPiece": ["tools"]
+    },
+    "protoQuant": {
+      "name": "Prototype Quantum Armor", "text": "The first quantum set, with flight, fast walking and high jumps. A charged full set blocks all damage.",
+      "pieces": { "head": ["quantumHelmet", "nightvision", "hud"], "chest": ["jetpack"], "legs": ["speed", "Absorbs 80% of fall damage."], "feet": ["jump", "longFall"] },
+      "everyPiece": ["everything", "tools"], "hazmat": true
+    },
+    "advQuant": {
+      "name": "Advanced Quantum Armor", "text": "An upgraded quantum set. It flies with more thrust than the prototype and adds mining and attack bonuses.",
+      "pieces": { "head": ["quantumHelmet", "nightvision", "hud"], "chest": ["jetpack"], "legs": ["speed", "Absorbs 80% of fall damage."], "feet": ["jump", "longFall"] },
+      "everyPiece": ["everything", "tools"], "hazmat": true
+    },
+    "molecular": {
+      "name": "Molecular Armor", "text": "The top set. It has the strongest jetpack in the mod, four special suit modes, and a charged full set keeps you from dying.",
+      "pieces": {
+        "head": ["nightvision", "hud", "Removes poison and radiation (10,000 EU per effect level), and wither, blindness, slowness and mining fatigue (25,000 EU per level)."],
+        "chest": ["jetpack", "Switches the suit modes with C. Its thrust is far stronger than the other jetpacks."],
+        "legs": ["Fast walking: sprint or hold the boost key, on the ground or in water. It uses 1,000 EU every 10 ticks."],
+        "feet": ["jump", "longFall"]
+      },
+      "everyPiece": ["tools"], "hazmat": true,
+      "powered": ["Hits that deal less than 20 damage do nothing.", "You cannot die: a death is cancelled and your health is refilled.", "The /kill command does not work on you.", "Fire, lava and hot floors do no damage."],
+      "modes": [
+        ["Fire", "Anything that attacks you is set on fire for 5 seconds. Needs a charged full set and uses 50,000 EU per tick, shared between the pieces."],
+        ["Fast Break", "Breaks any block except bedrock almost instantly, even by hand. Each block uses 1,000,000 EU from every piece."],
+        ["Fast Break (Silk)", "Left-click breaks a block with Silk Touch. Each block uses 8,000,000 EU from the set."],
+        ["Punch", "A melee hit deals 20 damage with a strong knockback and uses 1,000,000 EU from the chestplate."]
+      ]
+    },
+    "fireProx": { "name": "Fire Proximity Armor", "text": "Light, non-electric armor for working near fire and lava.", "pieces": {} },
+    "thermoHazmat": { "name": "Thermo-Hazmat Armor", "text": "A non-electric hazmat suit that also protects against heat. Useful around reactors and hot rods.", "pieces": {} },
+    "advJetpack": { "name": "Advanced Electric Jetpack", "text": "A rechargeable jetpack worn in the chest slot. It gives no armor protection.", "pieces": { "chest": ["jetpack", "tools"] } },
+    "advPack": { "name": "Advanced Pack", "text": "An energy pack worn in the chest slot. It gives no armor protection and cannot fly.", "pieces": { "chest": ["tools"] } },
+    "ultimatePack": { "name": "Ultimate Pack", "text": "A large energy pack with a built-in jetpack, worn in the chest slot. It gives no armor protection.", "pieces": { "chest": ["tools", "jetpack"] } },
+    "unrealPack": { "name": "Unreal Pack", "text": "The largest energy pack, with a built-in jetpack, worn in the chest slot. It gives no armor protection.", "pieces": { "chest": ["tools", "jetpack"] } }
+  }
+}

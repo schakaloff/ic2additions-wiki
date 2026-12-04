@@ -1,0 +1,452 @@
+{
+  "thorium": [
+    {
+      "id": "starter",
+      "name": "Starter column",
+      "tag": "Cheap, no chambers",
+      "text": "Six single rods between overclocked vents. Fits the bare reactor.",
+      "source": "Layout from the Russian Minecraft Wiki (ru.minecraft.wiki, CC BY-NC-SA 3.0), IndustrialCraft 2 nuclear reactor page (Mk-I EC), made for uranium.",
+      "startHeat": 0,
+      "rows": [
+        "OV T1 OV",
+        "OV T1 OV",
+        "OV T1 OV",
+        "OV T1 OV",
+        "OV T1 OV",
+        "OV T1 OV"
+      ]
+    },
+    {
+      "id": "four-reflector",
+      "name": "One quad, four reflectors",
+      "tag": "Most EU per fuel rod",
+      "text": "One quad rod boxed in by iridium reflectors. The rest of the grid carries its heat away.",
+      "source": "Layout from the Russian Minecraft Wiki (ru.minecraft.wiki, CC BY-NC-SA 3.0), IndustrialCraft 2 nuclear reactor page (Mk-I EA*), made for uranium. Changed: iridium reflectors instead of neutron reflectors, because thorium rods outlast thick reflectors too.",
+      "startHeat": 0,
+      "rows": [
+        ".. IR .. RV HX OV CV OV HX",
+        "IR T4 IR CV HV CV OV CV HV",
+        ".. IR HX OV HX HV HX OV HX",
+        ".. HX OV CV HX CV OV CV OV",
+        ".. HV CV OV CV OV CV OV CV",
+        ".. .. HV HX HV HX HV HX OV"
+      ]
+    },
+    {
+      "id": "six-quads",
+      "name": "Six quads",
+      "tag": "Needs all six chambers",
+      "text": "Six separate quad rods, each cooled by overclocked and component vents.",
+      "source": "Layout from the Russian Minecraft Wiki (ru.minecraft.wiki, CC BY-NC-SA 3.0), IndustrialCraft 2 nuclear reactor page (Mk-I EB), made for uranium.",
+      "startHeat": 0,
+      "rows": [
+        ".. OV CV .. OV CV .. OV CV",
+        "OV T4 OV OV T4 OV OV T4 OV",
+        "CV OV .. CV OV .. CV OV ..",
+        ".. OV CV .. OV CV .. OV CV",
+        "OV T4 OV OV T4 OV OV T4 OV",
+        "CV OV .. CV OV .. CV OV .."
+      ]
+    }
+  ],
+  "uranium": [
+    {
+      "id": "starter",
+      "name": "Starter column",
+      "tag": "Cheap, no chambers",
+      "text": "Six single rods between overclocked vents. Fits the bare reactor.",
+      "source": "Layout from the Russian Minecraft Wiki (ru.minecraft.wiki, CC BY-NC-SA 3.0), IndustrialCraft 2 nuclear reactor page (Mk-I EC), made for uranium.",
+      "startHeat": 0,
+      "rows": [
+        "OV U1 OV",
+        "OV U1 OV",
+        "OV U1 OV",
+        "OV U1 OV",
+        "OV U1 OV",
+        "OV U1 OV"
+      ]
+    },
+    {
+      "id": "four-reflector",
+      "name": "One quad, four reflectors",
+      "tag": "Most EU per fuel rod",
+      "text": "One quad rod boxed in by thick reflectors. The rest of the grid carries its heat away.",
+      "source": "Layout from the Russian Minecraft Wiki (ru.minecraft.wiki, CC BY-NC-SA 3.0), IndustrialCraft 2 nuclear reactor page (Mk-I EA*), made for uranium. Changed: thick reflectors instead of neutron reflectors, which wear out too soon here.",
+      "startHeat": 0,
+      "rows": [
+        ".. TR .. RV HX OV CV OV HX",
+        "TR U4 TR CV HV CV OV CV HV",
+        ".. TR HX OV HX HV HX OV HX",
+        ".. HX OV CV HX CV OV CV OV",
+        ".. HV CV OV CV OV CV OV CV",
+        ".. .. HV HX HV HX HV HX OV"
+      ]
+    },
+    {
+      "id": "six-quads",
+      "name": "Six quads",
+      "tag": "Needs all six chambers",
+      "text": "Six separate quad rods, each cooled by overclocked and component vents.",
+      "source": "Layout from the Russian Minecraft Wiki (ru.minecraft.wiki, CC BY-NC-SA 3.0), IndustrialCraft 2 nuclear reactor page (Mk-I EB), made for uranium.",
+      "startHeat": 0,
+      "rows": [
+        ".. OV CV .. OV CV .. OV CV",
+        "OV U4 OV OV U4 OV OV U4 OV",
+        "CV OV .. CV OV .. CV OV ..",
+        ".. OV CV .. OV CV .. OV CV",
+        "OV U4 OV OV U4 OV OV U4 OV",
+        "CV OV .. CV OV .. CV OV .."
+      ]
+    }
+  ],
+  "mox": [
+    {
+      "id": "hot-mox",
+      "name": "Hot column",
+      "tag": "Small, no chambers",
+      "text": "Six rods between advanced vents. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner: the starter column with vents that leave the hull alone.",
+      "startHeat": 5000,
+      "rows": [
+        "AV M1 AV",
+        "AV M1 AV",
+        "AV M1 AV",
+        "AV M1 AV",
+        "AV M1 AV",
+        "AV M1 AV"
+      ]
+    },
+    {
+      "id": "mox-twelve",
+      "name": "Twelve hot rods",
+      "tag": "Two columns",
+      "text": "Two columns of six rods. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner, using only parts that never draw heat from the hull.",
+      "startHeat": 5000,
+      "rows": [
+        "CV M1 AV .. M1 AV",
+        "AV M1 AV AV M1 AV",
+        "AV M1 AV AV M1 AV",
+        "AV M1 AV AV M1 AV",
+        "AV M1 AV AV M1 AV",
+        "CV M1 AV CV M1 AV"
+      ]
+    },
+    {
+      "id": "mox-eighteen",
+      "name": "Eighteen hot rods",
+      "tag": "Needs all six chambers",
+      "text": "Three columns of six rods. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner, using only parts that never draw heat from the hull.",
+      "startHeat": 5000,
+      "rows": [
+        ".. M1 AV CV M1 AV CV M1 AV",
+        "AV M1 AV AV M1 AV AV M1 AV",
+        "AV M1 AV AV M1 AV AV M1 AV",
+        "AV M1 AV AV M1 AV AV M1 AV",
+        "AV M1 AV AV M1 AV AV M1 AV",
+        "CV M1 AV CV M1 AV CV M1 AV"
+      ]
+    }
+  ],
+  "plutonium": [
+    {
+      "id": "hot-mox",
+      "name": "Hot column",
+      "tag": "Small, no chambers",
+      "text": "Six rods between advanced vents. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner: the starter column with vents that leave the hull alone.",
+      "startHeat": 5000,
+      "rows": [
+        "AV P1 AV",
+        "AV P1 AV",
+        "AV P1 AV",
+        "AV P1 AV",
+        "AV P1 AV",
+        "AV P1 AV"
+      ]
+    },
+    {
+      "id": "mox-twelve",
+      "name": "Twelve hot rods",
+      "tag": "Two columns",
+      "text": "Two columns of six rods. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner, using only parts that never draw heat from the hull.",
+      "startHeat": 5000,
+      "rows": [
+        "CV P1 AV .. P1 AV",
+        "AV P1 AV AV P1 AV",
+        "AV P1 AV AV P1 AV",
+        "AV P1 AV AV P1 AV",
+        "AV P1 AV AV P1 AV",
+        "CV P1 AV CV P1 AV"
+      ]
+    },
+    {
+      "id": "mox-eighteen",
+      "name": "Eighteen hot rods",
+      "tag": "Needs all six chambers",
+      "text": "Three columns of six rods. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner, using only parts that never draw heat from the hull.",
+      "startHeat": 5000,
+      "rows": [
+        ".. P1 AV CV P1 AV CV P1 AV",
+        "AV P1 AV AV P1 AV AV P1 AV",
+        "AV P1 AV AV P1 AV AV P1 AV",
+        "AV P1 AV AV P1 AV AV P1 AV",
+        "AV P1 AV AV P1 AV AV P1 AV",
+        "CV P1 AV CV P1 AV CV P1 AV"
+      ]
+    }
+  ],
+  "neptunium": [
+    {
+      "id": "hot-mox",
+      "name": "Hot column",
+      "tag": "Small, no chambers",
+      "text": "Six rods between advanced vents. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner: the starter column with vents that leave the hull alone.",
+      "startHeat": 5000,
+      "rows": [
+        "AV N1 AV",
+        "AV N1 AV",
+        "AV N1 AV",
+        "AV N1 AV",
+        "AV N1 AV",
+        "AV N1 AV"
+      ]
+    },
+    {
+      "id": "mox-twelve",
+      "name": "Twelve hot rods",
+      "tag": "Two columns",
+      "text": "Two columns of six rods. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner, using only parts that never draw heat from the hull.",
+      "startHeat": 5000,
+      "rows": [
+        "CV N1 AV .. N1 AV",
+        "AV N1 AV AV N1 AV",
+        "AV N1 AV AV N1 AV",
+        "AV N1 AV AV N1 AV",
+        "AV N1 AV AV N1 AV",
+        "CV N1 AV CV N1 AV"
+      ]
+    },
+    {
+      "id": "mox-eighteen",
+      "name": "Eighteen hot rods",
+      "tag": "Needs all six chambers",
+      "text": "Three columns of six rods. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner, using only parts that never draw heat from the hull.",
+      "startHeat": 5000,
+      "rows": [
+        ".. N1 AV CV N1 AV CV N1 AV",
+        "AV N1 AV AV N1 AV AV N1 AV",
+        "AV N1 AV AV N1 AV AV N1 AV",
+        "AV N1 AV AV N1 AV AV N1 AV",
+        "AV N1 AV AV N1 AV AV N1 AV",
+        "CV N1 AV CV N1 AV CV N1 AV"
+      ]
+    }
+  ],
+  "americium": [
+    {
+      "id": "hot-mox",
+      "name": "Hot column",
+      "tag": "Small, no chambers",
+      "text": "Six rods between advanced vents. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner: the starter column with vents that leave the hull alone.",
+      "startHeat": 5000,
+      "rows": [
+        "AV A1 AV",
+        "AV A1 AV",
+        "AV A1 AV",
+        "AV A1 AV",
+        "AV A1 AV",
+        "AV A1 AV"
+      ]
+    },
+    {
+      "id": "mox-twelve",
+      "name": "Twelve hot rods",
+      "tag": "Two columns",
+      "text": "Two columns of six rods. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner, using only parts that never draw heat from the hull.",
+      "startHeat": 5000,
+      "rows": [
+        "CV A1 AV .. A1 AV",
+        "AV A1 AV AV A1 AV",
+        "AV A1 AV AV A1 AV",
+        "AV A1 AV AV A1 AV",
+        "AV A1 AV AV A1 AV",
+        "CV A1 AV CV A1 AV"
+      ]
+    },
+    {
+      "id": "mox-eighteen",
+      "name": "Eighteen hot rods",
+      "tag": "Needs all six chambers",
+      "text": "Three columns of six rods. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner, using only parts that never draw heat from the hull.",
+      "startHeat": 5000,
+      "rows": [
+        ".. A1 AV CV A1 AV CV A1 AV",
+        "AV A1 AV AV A1 AV AV A1 AV",
+        "AV A1 AV AV A1 AV AV A1 AV",
+        "AV A1 AV AV A1 AV AV A1 AV",
+        "AV A1 AV AV A1 AV AV A1 AV",
+        "CV A1 AV CV A1 AV CV A1 AV"
+      ]
+    }
+  ],
+  "curium": [
+    {
+      "id": "hot-mox",
+      "name": "Hot column",
+      "tag": "Small, no chambers",
+      "text": "Six rods between advanced vents. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner: the starter column with vents that leave the hull alone.",
+      "startHeat": 5000,
+      "rows": [
+        "AV R1 AV",
+        "AV R1 AV",
+        "AV R1 AV",
+        "AV R1 AV",
+        "AV R1 AV",
+        "AV R1 AV"
+      ]
+    },
+    {
+      "id": "mox-twelve",
+      "name": "Twelve hot rods",
+      "tag": "Two columns",
+      "text": "Two columns of six rods. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner, using only parts that never draw heat from the hull.",
+      "startHeat": 5000,
+      "rows": [
+        "CV R1 AV .. R1 AV",
+        "AV R1 AV AV R1 AV",
+        "AV R1 AV AV R1 AV",
+        "AV R1 AV AV R1 AV",
+        "AV R1 AV AV R1 AV",
+        "CV R1 AV CV R1 AV"
+      ]
+    },
+    {
+      "id": "mox-eighteen",
+      "name": "Eighteen hot rods",
+      "tag": "Needs all six chambers",
+      "text": "Three columns of six rods. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner, using only parts that never draw heat from the hull.",
+      "startHeat": 5000,
+      "rows": [
+        ".. R1 AV CV R1 AV CV R1 AV",
+        "AV R1 AV AV R1 AV AV R1 AV",
+        "AV R1 AV AV R1 AV AV R1 AV",
+        "AV R1 AV AV R1 AV AV R1 AV",
+        "AV R1 AV AV R1 AV AV R1 AV",
+        "CV R1 AV CV R1 AV CV R1 AV"
+      ]
+    }
+  ],
+  "berkelium": [
+    {
+      "id": "hot-mox",
+      "name": "Hot column",
+      "tag": "Small, no chambers",
+      "text": "Six rods between advanced vents. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner: the starter column with vents that leave the hull alone.",
+      "startHeat": 5000,
+      "rows": [
+        "AV B1 AV",
+        "AV B1 AV",
+        "AV B1 AV",
+        "AV B1 AV",
+        "AV B1 AV",
+        "AV B1 AV"
+      ]
+    },
+    {
+      "id": "mox-twelve",
+      "name": "Twelve hot rods",
+      "tag": "Two columns",
+      "text": "Two columns of six rods. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner, using only parts that never draw heat from the hull.",
+      "startHeat": 5000,
+      "rows": [
+        "CV B1 AV .. B1 AV",
+        "AV B1 AV AV B1 AV",
+        "AV B1 AV AV B1 AV",
+        "AV B1 AV AV B1 AV",
+        "AV B1 AV AV B1 AV",
+        "CV B1 AV CV B1 AV"
+      ]
+    },
+    {
+      "id": "mox-eighteen",
+      "name": "Eighteen hot rods",
+      "tag": "Needs all six chambers",
+      "text": "Three columns of six rods. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner, using only parts that never draw heat from the hull.",
+      "startHeat": 5000,
+      "rows": [
+        ".. B1 AV CV B1 AV CV B1 AV",
+        "AV B1 AV AV B1 AV AV B1 AV",
+        "AV B1 AV AV B1 AV AV B1 AV",
+        "AV B1 AV AV B1 AV AV B1 AV",
+        "AV B1 AV AV B1 AV AV B1 AV",
+        "CV B1 AV CV B1 AV CV B1 AV"
+      ]
+    }
+  ],
+  "californium": [
+    {
+      "id": "hot-mox",
+      "name": "Hot column",
+      "tag": "Small, no chambers",
+      "text": "Six rods between advanced vents. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner: the starter column with vents that leave the hull alone.",
+      "startHeat": 5000,
+      "rows": [
+        "AV F1 AV",
+        "AV F1 AV",
+        "AV F1 AV",
+        "AV F1 AV",
+        "AV F1 AV",
+        "AV F1 AV"
+      ]
+    },
+    {
+      "id": "mox-twelve",
+      "name": "Twelve hot rods",
+      "tag": "Two columns",
+      "text": "Two columns of six rods. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner, using only parts that never draw heat from the hull.",
+      "startHeat": 5000,
+      "rows": [
+        "CV F1 AV .. F1 AV",
+        "AV F1 AV AV F1 AV",
+        "AV F1 AV AV F1 AV",
+        "AV F1 AV AV F1 AV",
+        "AV F1 AV AV F1 AV",
+        "CV F1 AV CV F1 AV"
+      ]
+    },
+    {
+      "id": "mox-eighteen",
+      "name": "Eighteen hot rods",
+      "tag": "Needs all six chambers",
+      "text": "Three columns of six rods. Starts at 50% hull heat; drag the heat bar to see other temperatures. You have to heat the hull yourself first; the planner does not simulate that step.",
+      "source": "Made for this planner, using only parts that never draw heat from the hull.",
+      "startHeat": 5000,
+      "rows": [
+        ".. F1 AV CV F1 AV CV F1 AV",
+        "AV F1 AV AV F1 AV AV F1 AV",
+        "AV F1 AV AV F1 AV AV F1 AV",
+        "AV F1 AV AV F1 AV AV F1 AV",
+        "AV F1 AV AV F1 AV AV F1 AV",
+        "CV F1 AV CV F1 AV CV F1 AV"
+      ]
+    }
+  ]
+}

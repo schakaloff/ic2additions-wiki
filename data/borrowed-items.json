@@ -1,0 +1,34 @@
+{
+ "ic2:uranium_fuel_rod:0": {
+  "section": "fuel",
+  "sortAs": "uranium_fuel_rod"
+ },
+ "ic2:dual_uranium_fuel_rod:0": {
+  "section": "fuel",
+  "sortAs": "uranium_double_fuel_rod"
+ },
+ "ic2:quad_uranium_fuel_rod:0": {
+  "section": "fuel",
+  "sortAs": "uranium_quad_fuel_rod"
+ },
+ "ic2:nuclear:11": {
+  "section": "depleted",
+  "sortAs": "depleted_uranium"
+ },
+ "ic2:nuclear:12": {
+  "section": "depleted",
+  "sortAs": "depleted_dual_uranium"
+ },
+ "ic2:nuclear:13": {
+  "section": "depleted",
+  "sortAs": "depleted_quad_uranium"
+ },
+ "ic2:nuclear:0": {
+  "section": "nuclear_fuels",
+  "sortAs": "uranium_fuel"
+ },
+ "ic2:nuclear:4": {
+  "section": "nuclear_fuels",
+  "sortAs": "mox_fuel"
+ }
+}

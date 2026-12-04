@@ -1,0 +1,15 @@
+ic2additions:te:20
+ic2additions:te:18
+ic2additions:te:19
+ic2additions:te:21
+ic2additions:te:22
+ic2additions:te:23
+ic2additions:te:24
+ic2additions:te:32
+ic2additions:te:34
+ic2additions:te:61
+ic2additions:te:65
+ic2:forge_hammer:0
+ic2:cutter:0
+ic2:nuclear:0
+ic2:nuclear:4

@@ -1,0 +1,6 @@
+// Used by export-from-game.sh: makes Gradle start the game even when it thinks runClient is up to date.
+// Never use a clean task for this: runClient's declared output is the mod's whole run/ folder (worlds, configs),
+// so cleanRunClient deletes it.
+gradle.projectsEvaluated {
+    rootProject.tasks.matching { it.name == 'runClient' }.all { it.outputs.upToDateWhen { false } }
+}

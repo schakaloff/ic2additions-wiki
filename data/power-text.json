@@ -1,0 +1,26 @@
+{
+  "batteries": {
+    "plasmatron_crystal": "The first of the mod's energy crystals, for storing and moving large amounts of EU.",
+    "auraton_crystal": "The second crystal tier. It holds four times as much as the Plasmatron Crystal and charges four times as fast.",
+    "quantum_crystal": "The third crystal tier. It holds four times as much as the Auraton Crystal and charges four times as fast.",
+    "photon_crystal": "The largest energy crystal in the mod."
+  },
+  "batteryRules": [
+    "It can power machines and electric blocks that take energy from batteries, and it can be recharged.",
+    "Right-click with a single crystal (not a stack) to charge items in your hotbar. Each click gives an item up to twice the crystal's charging speed.",
+    "It can only charge items of its own energy tier or lower. It skips items that are able to give energy out, such as other charged crystals.",
+    "Crystals stack up to 16."
+  ],
+  "rotors": {
+    "giant_rotor": "A huge steel rotor. It starts turning in a lighter wind than the others, but turns little of that wind into power and wears out soonest.",
+    "iridium_rotor": "A durable rotor with strong output.",
+    "photonium_rotor": "The mod's best rotor, with the highest output and longest life. It needs a stronger wind to start."
+  },
+  "rotorRules": [
+    "Goes into a Wind Kinetic Generator. It also fits a Water Kinetic Generator; the figures on this page are for wind.",
+    "The generator makes kinetic energy (KU), not EU. A Kinetic Generator turns it into electricity.",
+    "In wind, the rotor only turns, makes power and wears down while the wind is at or above its minimum.",
+    "Wind is stronger at some heights, and rain and thunder raise it."
+  ],
+  "wind": { "clearMax": 72, "stormMax": 108, "outputModifier": 10, "secondsPerWear": 1.6 }
+}

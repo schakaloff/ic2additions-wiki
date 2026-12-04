@@ -1,0 +1,82 @@
+[
+ {
+  "id": "armor",
+  "title": "Armor",
+  "blurb": "Armor sets by tier, then energy packs and the jetpack."
+ },
+ {
+  "id": "weapons",
+  "title": "Weapons",
+  "blurb": "Laser guns, their magazines and energy sabers."
+ },
+ {
+  "id": "tools",
+  "title": "Tools",
+  "blurb": "Drills, vajras and the MultiTool."
+ },
+ {
+  "id": "components",
+  "title": "Components",
+  "blurb": "Circuits, coils, motors, cores, ingots, plates, alloys and other parts for crafting."
+ },
+ {
+  "id": "batteries",
+  "title": "Batteries",
+  "blurb": "Energy crystals, weakest first."
+ },
+ {
+  "id": "rotors",
+  "title": "Rotors",
+  "blurb": "Wind rotors, lowest output first."
+ },
+ {
+  "id": "ores",
+  "title": "Ores and processing",
+  "blurb": "Crystallized, crushed and purified ores."
+ },
+ {
+  "id": "nuclear_fuels",
+  "title": "Nuclear fuels",
+  "blurb": "Fuel material that goes into reactor fuel rods."
+ },
+ {
+  "id": "nuclear",
+  "title": "Nuclear",
+  "blurb": "Nuggets first, then isotopes and ingots: one row per element, lightest first. Radioactive waste last."
+ },
+ {
+  "id": "breeder",
+  "title": "Breeder rods",
+  "blurb": "Single isotope rods, grouped by element, then lithium and tritium."
+ },
+ {
+  "id": "fuel",
+  "title": "Fuel rods",
+  "blurb": "Reactor fuel rods, one row per element."
+ },
+ {
+  "id": "depleted",
+  "title": "Depleted rods",
+  "blurb": "Spent fuel rods taken out of a reactor, one row per element."
+ },
+ {
+  "id": "pellets",
+  "title": "Pellets",
+  "blurb": "RTG pellets, lowest output first."
+ },
+ {
+  "id": "upgrades",
+  "title": "Upgrades",
+  "blurb": "Machine upgrades."
+ },
+ {
+  "id": "blocks",
+  "title": "Blocks and cables",
+  "blurb": "Placeable parts that are not machines."
+ },
+ {
+  "id": "misc",
+  "title": "Miscellaneous",
+  "blurb": "Everything else."
+ }
+]

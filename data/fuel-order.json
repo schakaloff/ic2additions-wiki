@@ -1,0 +1,39 @@
+{
+ "elements": [
+  "thorium",
+  "uranium",
+  "mox",
+  "neptunium",
+  "plutonium",
+  "americium",
+  "curium",
+  "berkelium",
+  "californium"
+ ],
+ "otherRods": [],
+ "breederRods": [
+  [
+   "thorium232_fuel_rod",
+   "thorium232_double_fuel_rod",
+   "thorium232_quad_fuel_rod"
+  ],
+  [
+   "uranium233_rod",
+   "uranium235_rod",
+   "uranium238_rod"
+  ],
+  [
+   "neptunium237_rod",
+   "neptunium239_rod"
+  ],
+  [
+   "plutonium238_rod",
+   "plutonium239_rod",
+   "plutonium240_rod"
+  ],
+  [
+   "lithium_rod",
+   "tritium_rod"
+  ]
+ ]
+}

@@ -1,0 +1,319 @@
+/* Blueprint sheet. Field and plate are two blues; amber is reserved for energy (EU), cyan for fluids. */
+@import "tailwindcss";
+
+/* The game's own font, Latin and Russian, made by scripts/build-font.py. It is drawn on an 8 px grid, so it is
+   sharpest at 16, 24, 32 px. */
+@font-face { font-family: "Minecraft Web"; font-weight: 100 500; font-display: block; src: url("../fonts/minecraft-400.woff2") format("woff2"); }
+@font-face { font-family: "Minecraft Web"; font-weight: 600 900; font-display: block; src: url("../fonts/minecraft-700.woff2") format("woff2"); }
+
+@theme {
+  --color-field: #143a66;
+  --color-field-deep: #0f2f55;
+  --color-plate: #0b2444;
+  --color-plate-hover: #0e2c52;
+  --color-slot-hover: #17406f;
+  --color-line: #7fb0e6;
+  --color-line-soft: rgb(127 176 230 / .28);
+  --color-ink: #eaf3ff;
+  --color-ink-dim: #a9c4e4;
+  --color-eu: #ffb347;
+  --color-fluid: #5fd6e8;
+  --color-focus: #fff3b0;
+  --color-ok: #58e06a;
+  --color-bad: #ff6b5a;
+  --color-bad-ink: #ff9a8e;
+
+  --font-display: "Minecraft Web", system-ui, sans-serif;
+  --font-text: "Minecraft Web", system-ui, sans-serif;
+}
+
+:root { --slot: 52px; }
+@media (max-width: 760px) { :root { --slot: 46px; } }
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    @apply m-0 bg-field font-text text-[1rem] leading-[1.6] text-ink;
+    font-synthesis: none;
+    background-image:
+      linear-gradient(var(--color-line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line-soft) 1px, transparent 1px),
+      linear-gradient(rgb(127 176 230 / .1) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(127 176 230 / .1) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+  }
+  img { image-rendering: pixelated; }
+  h1, h2 { @apply font-display font-bold leading-[1.2]; }
+  h1 { font-size: clamp(1.75rem, 5vw, 3rem); }
+  h2 { @apply text-[1.5rem]; }
+  h3 { @apply font-semibold; }
+  b { @apply font-semibold; }
+  a { @apply text-[#9fd0ff] underline hover:text-white; }
+  code { @apply border border-line-soft bg-plate px-[.4em] py-[.05em] font-[inherit]; }
+  button:not(:disabled), summary, select { @apply cursor-pointer; }
+  input::placeholder { @apply text-ink-dim opacity-80; }
+  :focus-visible { @apply outline-3 outline-offset-2 outline-focus; }
+}
+
+@layer components {
+  /* ---------- chrome ---------- */
+  .site { @apply mx-auto flex max-w-[1120px] flex-wrap items-baseline justify-between gap-4 px-6 py-4.5 text-[1rem] text-ink-dim; }
+  .site-name { @apply block; }
+  .site-name img { @apply h-11 w-auto; }
+  .site nav { @apply flex flex-wrap gap-x-5 gap-y-1; }
+  .site nav a { @apply whitespace-nowrap border-b-2 border-transparent py-0.5 text-ink-dim no-underline; }
+  .site nav a:hover, .site nav a[aria-current] { @apply border-line text-ink; }
+  /* language dropdown: a bare flag and an arrow, level with the menu links */
+  .translating body { visibility: hidden; }
+  .site nav { @apply ml-auto; }
+  .lang-menu { @apply relative top-0.5; }
+  .lang-menu summary { @apply flex cursor-pointer list-none items-center gap-2; }
+  /* a pixel arrow in steps of 2 px, like the flags */
+  .lang-menu summary::after { content: ""; width: 10px; height: 6px; background: currentColor; clip-path: polygon(0 0, 100% 0, 100% 2px, 8px 2px, 8px 4px, 6px 4px, 6px 100%, 4px 100%, 4px 4px, 2px 4px, 2px 2px, 0 2px); }
+  .lang-menu summary:hover { @apply text-ink; }
+  .lang-menu[open] summary::after { transform: scaleY(-1); }
+  .lang-menu summary::-webkit-details-marker { display: none; }
+  .lang-menu ul { @apply absolute left-0 z-20 mt-2 flex flex-col gap-2; }
+  .lang-menu button { @apply block cursor-pointer; }
+  .lang-menu img { @apply block h-[18px] w-6 max-w-none; box-shadow: 0 0 0 1px rgb(0 0 0 / .35); }
+  .lang-menu summary:hover img, .lang-menu button:hover img { box-shadow: 0 0 0 2px var(--color-ink); }
+  /* on a narrow screen the flag stays at the right, beside the logo, and the menu goes under both */
+  @media (max-width: 880px) {
+    .site:not(.foot) .lang-menu { @apply top-0 ml-auto self-center; }
+    .site:not(.foot) nav { @apply order-1 ml-0 w-full gap-x-3; }
+  }
+  .shell { @apply mx-auto max-w-[1120px] px-6 pb-12; }
+  .foot { @apply mt-4 border-t border-dashed border-line-soft pt-4.5 pb-12; }
+  .foot p { @apply max-w-[62ch]; }
+  .page-h { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .count { @apply mt-1.5 text-ink-dim; }
+
+  /* ---------- slots (shared by crafting grids, recipes and the planner) ---------- */
+  .slot {
+    @apply relative grid size-(--slot) cursor-pointer place-items-center border border-line-soft bg-field-deep p-0 text-inherit no-underline;
+    box-shadow: inset 2px 2px 0 rgb(0 0 0 / .35), inset -2px -2px 0 rgb(127 176 230 / .12);
+  }
+  .slot.blank { @apply cursor-default; }
+  .slot img { @apply pointer-events-none size-9; }
+  .slot:hover:not(.blank) { @apply border-line bg-slot-hover; }
+  .slot .n { @apply pointer-events-none absolute right-[3px] bottom-px text-[.95rem] leading-none font-semibold text-white; text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000; }
+  .slot.fluid { @apply border-fluid/55; }
+  .slot.fluid .n { @apply text-fluid; }
+  .slot .ph { @apply pointer-events-none text-[1.2rem] font-semibold text-ink-dim; }
+  .slot .pct { @apply pointer-events-none absolute top-px left-0.5 text-[.7rem] leading-none font-semibold text-[#ffe566]; text-shadow: 1px 1px 0 #000; }
+  .slot.any::after { content: ""; @apply pointer-events-none absolute top-0.5 right-0.5 size-1.5 bg-fluid; }
+  .slot.hit { @apply border-eu; box-shadow: inset 2px 2px 0 rgb(0 0 0 / .35), 0 0 0 2px var(--color-eu); }
+
+  /* ---------- tooltip (Minecraft-style) ---------- */
+  .tip { @apply pointer-events-none fixed z-10 max-w-[280px] border-2 border-[#2a0a5e] bg-[#100010f0] px-2.5 py-1.5 text-[.95rem] leading-[1.35]; outline: 1px solid #100010; box-shadow: 0 0 0 1px #000; }
+  .tip b { @apply block font-medium text-white; }
+  .tip span { @apply block text-[#5555ff] italic; }
+  .tip small { @apply mt-0.5 block text-[#aaa]; }
+
+  /* ---------- crafting grid ---------- */
+  .craft { @apply border border-line bg-plate px-5 pt-4.5 pb-5; }
+  .craft h2 { @apply mb-3.5 text-[1.15rem]; }
+  .craft-board { @apply relative flex items-center gap-4 max-[420px]:gap-2.5; }
+  .craft-arrow { @apply h-[22px] w-11 flex-none fill-none stroke-line stroke-3 max-[420px]:w-7; stroke-linecap: square; }
+  .craft-grid { @apply grid gap-1; grid-template-columns: repeat(var(--cols, 3), var(--slot)); }
+  .craft-grid.one { grid-template-columns: var(--slot); }
+  .craft-board .tag { @apply ml-1.5 text-[.85rem] text-ink-dim; }
+  .craft-list { @apply flex flex-wrap gap-4; }
+  .craft-one + .craft-one { @apply mt-3.5; }
+  .craft-inline { @apply inline-block border border-line-soft bg-plate px-5 py-4; }
+
+  /* ---------- recipe rows ---------- */
+  .row { @apply flex flex-wrap items-center gap-1; }
+  .tickets { @apply grid gap-2.5; }
+  .ticket { @apply grid grid-cols-[minmax(0,1fr)_150px_minmax(0,1fr)] items-center gap-5 border border-line-soft bg-plate px-4 py-3 hover:border-line max-[1060px]:grid-cols-[minmax(0,1fr)_118px_minmax(0,1fr)] max-[760px]:grid-cols-1 max-[760px]:gap-2.5; }
+  .item-main .ticket { @apply px-3.5 py-2.5; }
+  .flow { @apply h-[22px] w-11 justify-self-center fill-none stroke-line stroke-3; stroke-linecap: square; }
+  .ticket .mid { @apply grid content-center justify-items-center gap-0.5 max-[760px]:grid-flow-col max-[760px]:justify-start max-[760px]:justify-items-start max-[760px]:gap-2; }
+  .ticket .mid .flow { @apply my-0.5 max-[760px]:rotate-90; }
+  .ticket .mid .machine { @apply block border border-transparent p-0.5 leading-[0] hover:border-line; }
+  .ticket .mid .machine img { @apply size-7; }
+  .chips { @apply flex flex-wrap justify-center gap-1 max-[760px]:justify-start; }
+  .chip { @apply border border-line-soft px-[.45rem] py-px text-[.85rem] leading-[1.2] whitespace-nowrap text-ink-dim; }
+  .chip.eu, .chip.pe { @apply border-eu/45 text-eu; }
+  .chip.fluid { @apply border-fluid/45 text-fluid; }
+  .chip.heat { @apply border-[#ff9a7a]/45 text-[#ff9a7a]; }
+  .chip.by-mod { @apply border-eu bg-eu/10 text-eu; }
+  .only-mod { @apply flex h-11 cursor-pointer items-center gap-2 border border-line bg-plate px-3; }
+  .only-mod input { @apply size-4.5 accent-eu; }
+  .empty { @apply py-8 text-ink-dim; }
+  .none { @apply max-w-[56ch] text-ink-dim; }
+
+  /* ---------- list pages ---------- */
+  .recipes-head { @apply mb-5 flex flex-wrap items-end justify-between gap-6; }
+  .recipes-head + .jump { @apply -mt-1 mb-2; }
+  .tools { @apply flex flex-wrap gap-2.5; }
+  input[type=search], .tools select, .variants select { @apply h-11 border border-line bg-plate px-3 text-ink; }
+  input[type=search] { @apply w-[280px] max-w-full; }
+  .jump { @apply flex flex-wrap gap-2; }
+  .jump a { @apply border border-line-soft bg-plate px-3 py-1.5 text-ink no-underline hover:border-line; }
+  /* getting started: big logo, overview tiles, then numbered steps */
+  .hero-logo { @apply mx-auto my-6 h-auto w-full max-w-[480px]; }
+  .overview { @apply mb-6 grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-3; }
+  #start h3 { @apply mb-2.5; }
+  .tile-link { @apply flex h-full flex-col gap-1 border border-line-soft bg-plate px-4 py-3 text-ink no-underline hover:border-line; }
+  .tile-link span { @apply text-[.98rem] leading-[1.3] text-ink-dim; }
+  .tile-link small { @apply mt-auto text-eu; }
+  .stages { @apply my-4 grid gap-3; }
+  .stage { @apply min-w-0 scroll-mt-4 border border-line-soft bg-plate px-4 py-4; }
+  .stage-head { @apply mb-2 flex items-center gap-3; }
+  .stage-head h3 { @apply !mb-0 text-[1.3rem]; }
+  .stage-num { @apply grid size-9 shrink-0 place-items-center border border-eu font-semibold text-eu; }
+  .stage h4 { @apply mt-3 mb-1.5 text-ink-dim; }
+  .stage-machines { @apply flex flex-wrap gap-2; }
+  .stage-machines a { @apply flex items-center gap-2 border border-line-soft px-2.5 py-1.5 text-ink no-underline hover:border-line; }
+
+  .cat { @apply mt-10 scroll-mt-4; }
+  #sections .cat:first-child { @apply mt-6; }
+  .cat-head { @apply mb-4 flex flex-wrap items-baseline gap-5 border-b border-line pb-2.5; }
+  .cat-head h2 { @apply text-[1.75rem]; }
+  .cat-head p { @apply text-ink-dim; }
+
+  /* every card on a page is exactly the same size, however long its name is */
+  .cards { @apply grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-2.5; }
+  .cards > li { @apply min-w-0; }
+  .card { @apply flex h-[84px] items-center gap-3.5 overflow-hidden border border-line-soft bg-plate px-3 py-2 text-ink no-underline hover:border-line hover:bg-plate-hover hover:text-ink; }
+  .card .art { @apply grid size-[52px] flex-none place-items-center border border-line-soft bg-field-deep; }
+  .card .txt { @apply grid min-w-0; }
+  .card b { @apply line-clamp-2 leading-tight wrap-anywhere; }
+  .card small { @apply mt-0.5 text-[.9rem] leading-[1.3] text-ink-dim; }
+  .cards.big { @apply grid-cols-[repeat(auto-fill,minmax(330px,1fr))] gap-3 max-[420px]:grid-cols-1; }
+  .cards.big .card { @apply h-[156px] items-start p-4; }
+  .cards.big .art { @apply size-[76px]; }
+  .cards.big .txt { @apply gap-1; }
+  .cards.big .sum { @apply line-clamp-3 text-[.98rem] leading-[1.3] text-ink-dim; }
+  .cards.big small { @apply text-eu; }
+  /* one column layout for every Items section, so all cards are the same width; 4 columns keeps an armor set on one row */
+  #sections .cards:not(.big) { @apply grid-cols-4 max-[1140px]:grid-cols-2 max-[520px]:grid-cols-1; }
+  /* ores: five to a row, so the dusts, crushed and purified ores fit on one line above the crystals */
+  #sections #ores .cards { @apply grid-cols-5 max-[1140px]:grid-cols-3 max-[820px]:grid-cols-2 max-[520px]:grid-cols-1; }
+  #ores .card { @apply gap-2.5 px-2.5; }
+  /* weapons: a magazine stacks under its gun */
+  #weapons .cards > li { @apply grid gap-2.5; }
+
+  /* ---------- machine page ---------- */
+  .hero { @apply grid grid-cols-[minmax(0,1fr)_auto] items-start gap-12 pt-9 pb-8 max-[900px]:grid-cols-1 max-[900px]:gap-8; }
+  .hero-copy { @apply grid grid-cols-[auto_minmax(0,1fr)] items-start gap-8 max-[760px]:grid-cols-1 max-[760px]:gap-6; }
+  .hero-copy .crumb { @apply mb-2.5; }
+  h1.long { @apply wrap-anywhere; font-size: clamp(1.5rem, 4vw, 2.5rem); }
+  .craft { @apply max-[900px]:justify-self-start; }
+  /* the machine sits in a drafting frame with crop marks */
+  .portrait { @apply relative grid size-44 place-items-center border border-line bg-plate max-[760px]:size-36; }
+  .portrait img { @apply size-32 max-[760px]:size-[104px]; }
+  .portrait::before {
+    content: ""; @apply pointer-events-none absolute -inset-[9px];
+    --mark: linear-gradient(var(--color-line), var(--color-line));
+    background:
+      var(--mark) 0 0 / 14px 1px no-repeat, var(--mark) 0 0 / 1px 14px no-repeat,
+      var(--mark) 100% 0 / 14px 1px no-repeat, var(--mark) 100% 0 / 1px 14px no-repeat,
+      var(--mark) 0 100% / 14px 1px no-repeat, var(--mark) 0 100% / 1px 14px no-repeat,
+      var(--mark) 100% 100% / 14px 1px no-repeat, var(--mark) 100% 100% / 1px 14px no-repeat;
+  }
+  .summary { @apply mt-4 mb-2 max-w-[34ch] text-[1.3rem] leading-[1.3] font-medium; }
+  .description { @apply max-w-[56ch] text-ink-dim; }
+  .crumb { @apply text-[.95rem] text-ink-dim; }
+
+  .specs { @apply mt-2 mb-12 border-y border-line; }
+  .specs dl { @apply grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
+  .specs div { @apply border-t border-l border-dashed border-line-soft p-4; }
+  .specs div.first-col { @apply border-l-0 pl-0; }
+  .specs div.first-row { @apply border-t-0; }
+  .specs dt { @apply text-[.95rem] text-ink-dim; }
+  .specs dd { @apply mt-0.5 text-[1.25rem] leading-[1.3] font-semibold wrap-anywhere max-[520px]:text-[1rem]; }
+  @media (max-width: 760px) {
+    .specs dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .specs div, .specs div.first-col, .specs div.first-row { @apply border-t border-l-0 pl-0; }
+    .specs div:nth-child(-n+2) { @apply border-t-0; }
+    .specs div:nth-child(2n) { @apply border-l pl-4; }
+  }
+  /* multiblocks: fuel in, power out */
+  #power { @apply mb-10; }
+  #power h2 { @apply mb-4 border-b border-line pb-2 text-[1.7rem]; }
+  #power h3 { @apply mt-5 mb-2; }
+  .power-flow { @apply flex flex-wrap items-center gap-x-4 gap-y-2 border border-line bg-plate px-5 py-4; }
+  .power-eu { @apply font-display text-[2.25rem] leading-none text-eu; }
+
+  /* multiblock build guide */
+  #build { @apply mb-10; }
+  #build h2 { @apply mb-4 border-b border-line pb-2 text-[1.7rem]; }
+  .build-steps { @apply mb-5 max-w-[70ch] list-decimal space-y-1.5 pl-5; }
+  .build-cols { @apply grid grid-cols-[minmax(0,1fr)_320px] items-start gap-6 max-[900px]:grid-cols-1; }
+  .stage3d { @apply relative h-[460px] border border-line bg-plate max-[900px]:h-[360px]; }
+  .stage3d canvas { @apply block cursor-grab active:cursor-grabbing; }
+  .stage-note { @apply absolute inset-0 grid place-items-center p-4 text-center text-ink-dim; }
+  .stage-tip { @apply pointer-events-none absolute top-2 left-2 border border-line bg-[#06182f] px-2.5 py-1 text-[.95rem]; }
+  .layer-buttons { @apply mb-2 flex flex-wrap gap-1.5; }
+  .layer-buttons button { @apply h-10 border border-line bg-plate px-3.5 text-ink hover:bg-slot-hover; }
+  .layer-buttons button[aria-pressed=true] { @apply border-eu ring-1 ring-eu; }
+  .layer-buttons button:disabled { @apply cursor-default opacity-45 hover:bg-plate; }
+  .build-play { @apply items-center; }
+  .build-play button:first-child { @apply min-w-36; }
+  .build-count { @apply ml-1 min-h-6 text-ink-dim; }
+  .pick-info { @apply mt-2 min-h-[2.9em] border-l-3 border-eu bg-plate px-3.5 py-2.5; }
+  .block-needs { @apply grid gap-1.5; }
+  .block-needs li { @apply flex items-center gap-3 border border-line-soft bg-plate px-2 py-1.5; }
+  .block-needs b { @apply mr-1.5; }
+  .build-cols h3 { @apply mb-2; }
+  .materials { @apply mt-6; }
+  .materials-note { @apply mb-3 text-[.92rem] leading-[1.35] text-ink-dim; }
+  .build-crafts { @apply mt-4; }
+  .build-crafts summary { @apply border border-line bg-plate px-3.5 py-2 font-semibold; }
+  .build-crafts ol { @apply mt-2 grid gap-2; }
+  .build-crafts li { @apply grid gap-2 border border-line-soft bg-plate px-2 py-2; }
+  .craft-made { @apply flex items-center gap-3; }
+  .craft-made small { @apply block text-[.9rem] text-ink-dim; }
+
+  #pellets, #drills { @apply mb-10; }
+  #pellets h2, #drills h2 { @apply mb-4 border-b border-line pb-2 text-[1.7rem]; }
+  .gear-list { @apply grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-3; }
+  .gear-card { @apply min-w-0 border border-line-soft bg-plate px-4 py-3; }
+  .gear-name { @apply mb-2 flex items-center gap-3 font-semibold; }
+  .gear-card dl div { @apply flex justify-between gap-3 border-t border-dashed border-line-soft py-1.5; }
+  .gear-card dt { @apply text-ink-dim; }
+  .gear-card dd { @apply text-right font-semibold whitespace-nowrap; }
+  .gear-note { @apply mt-2 border-t border-dashed border-line-soft pt-2 text-[.92rem] leading-[1.35] text-ink-dim; }
+  #drills h3 { @apply mt-5 mb-2; }
+  .made-in { @apply mb-10; }
+  .made-in h2 { @apply mb-4 border-b border-line pb-2 text-[1.7rem]; }
+  .mh { @apply mt-6 mb-2.5 flex items-center gap-2; }
+  .mh img { @apply size-6; }
+  .mh a { @apply text-ink; }
+  .recipes h2 { @apply text-[1.6rem]; }
+
+  /* ---------- item page ---------- */
+  .item-page { @apply grid grid-cols-[minmax(0,1fr)_300px] items-start gap-12 pt-6 max-[980px]:grid-cols-1; }
+  .item-main { @apply min-w-0; }
+  .item-main h1 { @apply mt-1.5 mb-4 wrap-anywhere; font-size: clamp(2.25rem, 5vw, 3.5rem); }
+  .intro { @apply mb-6 max-w-[62ch] text-[1.15rem]; }
+  .toc { @apply mb-8 inline-block min-w-[240px] border border-line-soft bg-plate px-4.5 py-3; }
+  .toc ul { @apply mt-1.5 grid gap-0.5; }
+  .toc li span { @apply text-ink-dim; }
+  .item-main .panel { @apply mb-10 scroll-mt-4; }
+  .item-main .panel h2 { @apply mb-4 border-b border-line pb-2 text-[1.7rem]; }
+  .item-main .panel h3:not(.mh) { @apply mt-5 mb-2.5 text-[1.1rem] text-ink-dim; }
+  .about-text { @apply mb-3 max-w-[62ch]; }
+  .about-list { @apply mb-4 max-w-[70ch] list-disc space-y-1.5 pl-5; }
+  .about-text.keys { @apply text-[.95rem] text-ink-dim; }
+  .rod-facts { @apply mt-4 mb-4 border border-line-soft bg-plate; }
+  .rod-facts div { @apply grid grid-cols-[minmax(0,15rem)_minmax(0,1fr)] gap-3 border-t border-dashed border-line-soft px-4 py-2 first:border-t-0 max-[520px]:grid-cols-1 max-[520px]:gap-0; }
+  .rod-facts dt { @apply text-ink-dim; }
+  .rod-facts dd { @apply wrap-anywhere; }
+  .ic2-recipe { @apply mr-4 mb-2 inline-flex items-center gap-3; }
+  .notfound { @apply col-span-full py-12; }
+  .notfound h1 { @apply mb-4 text-[2.5rem]; }
+  .infobox { @apply sticky top-4 border border-line bg-plate max-[980px]:static max-[980px]:-order-1 max-[980px]:max-w-[420px]; }
+  .ib-title { @apply wrap-anywhere border-b-3 bg-field-deep px-4 py-3 text-center text-[1.35rem]; border-bottom-color: var(--rar, var(--color-line)); }
+  .ib-art { @apply grid place-items-center py-6; background: linear-gradient(var(--color-line-soft) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, var(--color-line-soft) 1px, transparent 1px) 0 0 / 16px 16px; }
+  .ib-art img { @apply size-40; filter: drop-shadow(0 6px 0 rgb(0 0 0 / .25)); }
+  .infobox dl div { @apply grid grid-cols-[150px_minmax(0,1fr)] max-[420px]:grid-cols-[144px_minmax(0,1fr)] gap-3 border-t border-dashed border-line-soft px-4 py-2; }
+  .infobox dt { @apply text-ink-dim; }
+  .infobox dd { @apply wrap-anywhere; }
+  .infobox code { @apply px-[.35em] py-[.1em] text-[.9rem] break-all; }
+  .rar { @apply inline-flex items-center gap-2; }
+  .rar i { @apply inline-block size-3.5 border border-white/50; }
+}

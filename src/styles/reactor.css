@@ -1,0 +1,169 @@
+/* Reactor Planner only; shared chrome, slots and colours come from main.css. */
+@reference "./main.css";
+
+@layer components {
+  .panel { @apply mb-10 scroll-mt-4; }
+  .panel > h2 { @apply mb-4 border-b border-line pb-2 text-[1.7rem]; }
+  .panel h3 { @apply mt-6 mb-2.5 text-[1.1rem] text-ink-dim; }
+  .hint { @apply my-3 max-w-[62ch] text-[.95rem] text-ink-dim; }
+
+  /* ---------- fuel tabs: two groups, then the fuels of the open group ---------- */
+  .groups { @apply mb-2 grid grid-cols-2 gap-2; }
+  .modes { @apply mb-6 flex flex-wrap gap-2; }
+  .groups button, .modes button { @apply border border-b-4 border-line-soft bg-plate px-3 py-2 text-left text-ink hover:border-line; }
+  .modes button { @apply min-w-36 flex-1; }
+  .groups b, .modes b { @apply block font-display leading-[1.2] font-bold; }
+  .groups b { @apply text-[1.35rem]; }
+  .modes b { @apply text-[1.15rem]; }
+  .groups small, .modes small { @apply block text-[.9rem] leading-[1.3] text-ink-dim; }
+  /* on a phone the buttons keep only their names, so the grid is not pushed far down */
+  .groups small, .modes small { @apply max-[700px]:hidden; }
+  .groups b { @apply max-[700px]:text-[1.1rem]; }
+  .modes button { @apply max-[700px]:min-w-24 max-[700px]:px-2; }
+  .modes b { @apply max-[700px]:text-base; }
+  .groups [data-hot=false][aria-pressed=true], .modes [data-hot=false][aria-pressed=true] { @apply border-[#3987e5] bg-slot-hover; }
+  .groups [data-hot=true][aria-pressed=true], .modes [data-hot=true][aria-pressed=true] { @apply border-[#c98500] bg-slot-hover; }
+  body[data-hot=false] .hot-only { @apply hidden; }
+
+  /* ---------- ready schemas ---------- */
+  .scheme-note { @apply mb-3 max-w-[75ch] border-l-3 border-eu bg-plate px-3.5 py-2.5 leading-[1.4]; }
+  .scheme-note small { @apply mt-1 block text-[.88rem] text-ink-dim; }
+
+  /* ---------- controls ---------- */
+  .controls { @apply mb-4 flex flex-wrap items-center gap-x-6 gap-y-3; }
+  .controls label { @apply flex max-w-full flex-wrap items-center gap-2.5 text-ink-dim; }
+  .controls select { @apply h-11 max-w-full border border-line bg-plate px-3 text-ink; }
+  .controls input[type=number] { @apply h-11 w-30 border border-line bg-plate px-2.5 text-ink; }
+  .controls .check input { @apply size-4.5 accent-eu; }
+  .btn { @apply h-11 border border-line bg-plate px-4 text-ink hover:bg-slot-hover disabled:opacity-45 disabled:hover:bg-plate; }
+  .btn.small { @apply h-9 px-3 text-[.95rem]; }
+  .btn[aria-pressed=true] { @apply border-eu ring-1 ring-eu; }
+  .variants { @apply contents; }
+  .variants label { @apply max-w-full min-w-0 flex-wrap; }
+  .variants select { @apply w-120 max-w-full min-w-0; }
+
+  /* ---------- grid builder ---------- */
+  /* one column: the grid first, everything else under it */
+  .planner { @apply grid grid-cols-[minmax(0,1fr)] gap-6; }
+  /* parts sit to the right of the grid, so picking one needs no scrolling; they go under it when there is no room */
+  .build-top { @apply mb-4 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-6 max-[1000px]:grid-cols-1 max-[1000px]:gap-4; }
+  .parts { --slot: 46px; @apply min-w-0; }
+  .core-scroll { @apply -m-1 min-w-0 overflow-x-auto p-1; }
+  .core { @apply grid w-max gap-1 border border-line bg-plate p-2.5; grid-template-columns: repeat(var(--cols, 9), var(--slot)); }
+  .core.replaying { @apply border-eu; }
+  .core .slot img { @apply size-10; }
+  .slot.broken { @apply border-bad ring-2 ring-bad; }
+  .slot.spent img, .slot.gone img { @apply opacity-25 grayscale; }
+  .wear { @apply pointer-events-none absolute right-1 bottom-[3px] left-1 h-1 bg-black/65; }
+  .wear i { @apply block h-full bg-ok; }
+  .wear i.warn { @apply bg-eu; }
+  .wear i.bad { @apply bg-bad; }
+  .wear.used i { @apply bg-[#9fb6d4]; }
+  #palette { @apply flex flex-wrap gap-x-5 gap-y-2; }
+  .pal-group h3 { @apply mt-0 mb-1.5 text-[.95rem]; }
+  #palette .slot[aria-pressed=true] { @apply border-eu bg-slot-hover ring-2 ring-eu; }
+  .part-info { @apply mt-3 min-h-[3.2em] border-l-3 border-eu bg-plate px-3.5 py-2.5; }
+
+  /* ---------- results ---------- */
+  .results { @apply border border-line bg-plate px-4.5 py-4; }
+  .results .none + .none { @apply mt-2; }
+  .verdict { --state: var(--color-ok); @apply border px-3 py-2.5; border-color: var(--state); }
+  .verdict.warn { --state: var(--color-eu); }
+  .verdict.bad { --state: var(--color-bad); }
+  .verdict b { @apply block font-display text-[1.35rem] leading-[1.2] font-bold; color: var(--state); }
+  .verdict p { @apply mt-1 text-base leading-[1.4]; }
+  .big-eu { @apply mt-4 mb-2 text-ink-dim; }
+  .big-eu b { @apply font-display text-[2.75rem] leading-none font-bold text-eu; }
+  .stats { @apply grid grid-cols-2 gap-x-10 max-[700px]:grid-cols-1; }
+  .stats div { @apply flex justify-between gap-4 border-t border-dashed border-line-soft py-1.5; }
+  .stats dt { @apply text-ink-dim; }
+  .stats dd { @apply text-right font-semibold; }
+  .notes { @apply mt-3 list-disc space-y-1.5 pl-4.5 text-[.95rem] text-ink-dim; }
+
+  /* outdated while a new run is calculating; the delay keeps quick runs from flickering */
+  .stale { @apply opacity-45; transition: opacity 0s .15s; }
+
+  /* ---------- heat bar (fuels that gain from hull heat) ---------- */
+  .intro-line { @apply mb-4 max-w-[70ch] text-ink-dim; }
+  .heat-main { @apply mt-1 mb-6; }
+  .heat-main h3 { @apply mt-0; }
+  .chart.curve { @apply max-w-[720px]; }
+  .z0 { --zone: #2f8f5b; } .z1 { --zone: #b99512; } .z2 { --zone: #d0731d; } .z3 { --zone: #cf4632; } .z4 { --zone: #8f1d2c; }
+  .heat-bar { @apply relative h-11; }
+  .zones { @apply absolute inset-x-0 inset-y-1.5 flex gap-0.5; }
+  .zones span { background: var(--zone); }
+  .heat-bar input { @apply absolute inset-0 m-0 w-full cursor-pointer appearance-none bg-transparent; }
+  .heat-bar input::-webkit-slider-thumb { -webkit-appearance: none; @apply h-11 w-3 border-2 border-black bg-white; }
+  .heat-bar input::-moz-range-thumb { @apply h-10 w-2 rounded-none border-2 border-black bg-white; }
+  .ticks { @apply relative h-6 text-[.85rem] text-ink-dim; }
+  .ticks span { @apply absolute -translate-x-1/2; }
+  .ticks span:first-child { @apply translate-x-0; }
+  .ticks span:last-child { @apply -translate-x-full; }
+  .heat-steps { @apply mt-1.5 flex flex-wrap gap-1.5; }
+  .row-break { @apply basis-full; }
+  .zone-now { @apply my-3 border-l-6 bg-plate px-3 py-2; border-color: var(--zone); }
+  .drain { @apply mb-3 border border-eu bg-plate px-3 py-2; }
+
+  /* ---------- stat tiles ---------- */
+  .tiles { @apply mb-5 grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-2; }
+  .tiles div { @apply border border-line-soft bg-plate px-3 py-2; }
+  .tiles dt { @apply text-[.92rem] text-ink-dim; }
+  .tiles dd { @apply mt-0.5 text-[1.25rem] leading-[1.3] font-semibold wrap-anywhere max-[700px]:text-[1rem]; }
+  .tiles small { @apply block text-[.85rem] leading-[1.3] text-ink-dim; }
+  .tiles .eu dd { @apply text-eu; }
+  .tiles div.ok { @apply border-ok; }
+  .tiles div.warn { @apply border-eu; }
+  .tiles div.bad { @apply border-bad; }
+  .heat-main .tiles { @apply mb-0 grid-cols-3 max-[700px]:grid-cols-2; }
+
+  /* ---------- charts ---------- */
+  .chart { @apply min-w-0 border border-line-soft bg-plate px-3 pt-3 pb-2; }
+  .chart figcaption { @apply font-semibold; }
+  .legend-line { @apply mt-1 flex flex-wrap gap-x-5 text-[.9rem] text-ink-dim; }
+  .legend-line li { @apply flex items-center gap-2; }
+  .legend-line i, .chart-tip i { @apply inline-block h-[3px] w-4 flex-none; }
+  .plot { @apply relative mt-1.5; }
+  .plot svg { @apply block h-auto w-full touch-pan-y; }
+  .plot svg.pickable { @apply cursor-crosshair; }
+  .plot text { @apply fill-ink-dim font-text text-[13px]; }
+  .grid-line { @apply stroke-line-soft stroke-1; }
+  .axis-line, .cross-line { @apply stroke-1; }
+  .axis-line { @apply stroke-line; }
+  .cross-line { @apply stroke-ink-dim; }
+  .limit-line { @apply stroke-bad; stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .plot .limit-text { @apply fill-bad-ink; }
+  .marker-line { @apply stroke-white stroke-2; }
+  .dot { @apply stroke-plate stroke-2; }
+  .chart-tip { @apply pointer-events-none absolute top-1.5 border border-line bg-[#06182f] px-2.5 py-1.5 text-[.9rem] whitespace-nowrap; }
+  .chart-tip small, .chart-tip span { @apply flex items-center gap-1.5; }
+  .chart-tip small { @apply text-ink-dim; }
+  .charts-two { @apply grid grid-cols-2 gap-3 max-[1060px]:grid-cols-1; }
+
+  /* ---------- replay and tables ---------- */
+  .replay { @apply flex flex-wrap items-center gap-2; }
+  .replay input { @apply flex-[1_1_220px] accent-eu; }
+  .replay output { @apply flex-[1_0_100%] font-semibold; }
+  .table-more { @apply mt-4; }
+  .table-more summary, .steps summary { @apply border border-line bg-plate px-3.5 py-2 font-semibold; }
+  .table-scroll { @apply overflow-x-auto; }
+  table.data { @apply w-full border-collapse bg-plate text-[.98rem] tabular-nums; }
+  table.data th, table.data td { @apply border border-line-soft px-2.5 py-1.5 text-left; }
+  table.data thead th { @apply font-medium text-ink-dim; }
+  table.data tbody th { @apply font-medium; }
+  .pair { @apply grid whitespace-nowrap; }
+  .pair small { @apply text-ink-dim; }
+  .bad-text { @apply text-bad-ink; }
+
+  /* ---------- cost ---------- */
+  .cost-cols { @apply grid grid-cols-2 items-start gap-8 max-[700px]:grid-cols-1; }
+  .amounts { @apply grid gap-1.5; }
+  .amounts li { @apply flex items-center gap-3 border border-line-soft bg-plate px-2 py-1; }
+  .amounts .slot .n { @apply hidden; }
+  .steps { @apply mt-6; }
+  .steps .none { @apply my-3; }
+  .steps ol { @apply grid gap-2; }
+  .step { @apply grid grid-cols-[minmax(0,18rem)_auto_minmax(0,1fr)] items-center gap-4 border border-line-soft bg-plate px-3 py-2 max-[700px]:grid-cols-1 max-[700px]:gap-1.5; }
+  .step-out { @apply flex items-center gap-3; }
+  .step-out small { @apply block text-[.9rem] text-ink-dim; }
+  .step .from { @apply text-[.95rem] text-ink-dim; }
+}

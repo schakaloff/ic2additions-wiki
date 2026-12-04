@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>/* hide the page for the moment it takes to put it in Russian, so English does not flash */
+    try { if ((localStorage.getItem('ic2a-lang') || (/^ru\b/i.test(navigator.language) ? 'ru' : 'en')) === 'ru') { const h = document.documentElement; h.className = 'translating'; setTimeout(() => { h.className = ''; }, 3000); } } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <title>Getting Started · IC2Additions Wiki</title>
+  <meta name="description" content="What the IC2 Additions mod adds, and the order to build it in.">
+</head>
+<body>
+  <header class="site">
+    <a class="site-name" href="./"><img src="/logo-wide.png" alt="IC2Additions Wiki" width="102" height="44"></a>
+    <nav aria-label="Main"><a href="./" aria-current="page">Getting Started</a> <a href="machines.html">Machines</a> <a href="items.html">Items</a> <a href="reactor.html">Reactor Planner</a></nav>
+  </header>
+  <main class="shell">
+    <section class="recipes">
+      <div class="recipes-head">
+        <div><h1 class="page-h">Getting Started</h1></div>
+        <nav class="jump" id="jump" aria-label="Sections"></nav>
+      </div>
+      <img class="hero-logo" src="/logo-wide.png" alt="IC2 Additions logo" width="480" height="208">
+      <p class="about-text" id="intro"></p>
+      <div id="start"></div>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/start.js"></script>
+</body>
+</html>

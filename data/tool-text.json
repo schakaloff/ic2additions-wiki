@@ -1,0 +1,43 @@
+{
+  "drills": {
+    "advanced_drill": {
+      "text": "The first of the mod's upgraded drills, with Silk Touch, Fortune and 3×3 mining.",
+      "modes": [["silk"], ["fortune", 2], ["area", 3, "config"]]
+    },
+    "nano_drill": {
+      "text": "A faster drill with a higher mining level. It adds 5×5 mining and a vein miner.",
+      "modes": [["silk"], ["fortune", 3], ["area", 3, 120], ["area", 5, "config"], ["vein", "I", 6, 6, 150]]
+    },
+    "quantum_drill": {
+      "text": "The mod's top drill. It has the most modes: Fortune V, areas up to 7×7 and two vein miners.",
+      "modes": [["silk"], ["fortune", 5], ["area", 3, 120], ["area", 5, "config"], ["area", 7, 200], ["vein", "I", 6, 6, 150], ["vein", "II", 13, 13, 200]]
+    }
+  },
+  "drillRules": [
+    "Works as both a pickaxe and a shovel.",
+    "You are not slowed when mining underwater or in midair.",
+    "Right-click steps to the next mode. Sneak and right-click turns the mode off.",
+    "One mode works at a time. Changing mode removes any enchantment on the drill and adds the one the mode needs."
+  ],
+  "areaRule": "Area modes mine a flat square facing the side you hit. The extra energy is paid for each block besides the first, and mining stops early if the energy runs out.",
+  "veinRule": "Vein miners take connected blocks of the same kind as the one you broke.",
+  "vajras": {
+    "vajra": "An energy tool that works as a pickaxe, shovel and axe and breaks almost any block nearly instantly.",
+    "advanced_vajra": "A Vajra with far more energy storage and an added 3×3 mining mode."
+  },
+  "vajraRules": ["Breaks any block except bedrock.", "Right-click steps to the next mode. Sneak and right-click turns the mode off."],
+  "vajraModes": {
+    "silk": "Silk Touch: each block uses twice the normal energy.",
+    "area": "3×3: mines a flat square facing the side you hit. Each block uses the normal energy."
+  },
+  "gravitool": {
+    "text": "One tool that can act as a hoe, treetap, wrench or screwdriver.",
+    "rules": ["Hold IndustrialCraft 2's Mode Switch key (M by default) and right-click to change tool.", "If the tool is low on energy, it takes some from your electric armor when that armor can supply it.", "It adds no attack damage."],
+    "modes": [
+      ["Hoe", "hoe", "Turns grass, paths and dirt into farmland, and coarse dirt into dirt."],
+      ["Treetap", "tap", "Collects sticky resin from rubber wood, and works on IndustrialCraft 2 barrels."],
+      ["Wrench", "rotate", "Turns IndustrialCraft 2 machines to face the side you click, or the opposite side while sneaking. Holding Alt turns them step by step. Using it on a side the block already faces removes the block, if it can be wrenched."],
+      ["Screwdriver", "screw", "Turns blocks that face a horizontal direction. Sneak to turn the other way."]
+    ]
+  }
+}

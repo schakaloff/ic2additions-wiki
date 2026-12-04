@@ -1,0 +1,88 @@
+{
+  "intro": "IC2 Additions is an addon for IndustrialCraft 2 on Minecraft 1.12.2. It carries on where IndustrialCraft 2 leaves off: new machines for making materials, bigger energy storage and solar panels, new reactor fuels, a fusion reactor built from multiblocks, and stronger tools, armor and weapons.",
+  "before": "You need IndustrialCraft 2 first. The steps below assume you can already generate power and run the basic IC2 machines.",
+  "stages": [
+    {
+      "id": "ic2",
+      "title": "Get IndustrialCraft 2 going",
+      "text": [
+        "Set up power and IC2's own machines. Many of them are used all the way through this mod: the Macerator, Compressor, Extractor, Metal Former, Canning Machine, Blast Furnace and Thermal Centrifuge.",
+        "Start stockpiling steel, carbon plates, advanced alloy and circuits. The mod uses them in large amounts. Thorium ore from this mod can be mined from the start."
+      ],
+      "machines": [],
+      "items": ["ic2:forge_hammer:0", "ic2:cutter:0", "ic2:crafting:3", "ic2:crafting:2", "ic2:resource:13", "ic2additions:thorium_ore:0"]
+    },
+    {
+      "id": "assembler",
+      "title": "Build the Advanced Assembler",
+      "text": [
+        "This is the door into the mod. It is made in a crafting table from IC2 parts, and it builds most of the machines that follow.",
+        "Fluid barrels are crafting table recipes too, so you can make them whenever you need somewhere to keep fluids."
+      ],
+      "machines": ["advanced_assembler", "bronze_barrel"],
+      "items": ["ic2additions:carbon_sheathing:0"]
+    },
+    {
+      "id": "chemistry",
+      "title": "Start chemistry",
+      "text": [
+        "Build the Chemistry Station next. It turns water into Hydrogen Peroxide, then Hydrogen Peroxide and Sulfur Dust into Sulfuric Acid.",
+        "Sulfuric Acid lets the Advanced Assembler make the Hybrid Circuit, which many later machines need. With it you can build the Electrolyzer, the Advanced Thermal Centrifuge and the Digital Miner."
+      ],
+      "machines": ["chemistry_station", "electrolyzer_new", "advanced_centrifuge", "digital_miner"],
+      "items": ["ic2:dust:16", "ic2:dust:11", "ic2additions:hybrid_circuit:0"]
+    },
+    {
+      "id": "molecular",
+      "title": "Build the Molecular Assembler",
+      "text": [
+        "The Molecular Assembler turns one item into another for a large amount of EU. It makes materials the later steps depend on, including Sanarium shards, Fullerite and Iridium Ore.",
+        "Its MT Core needs Irradiant Glass Panes, so you need Irradiant Uranium before you can build it."
+      ],
+      "machines": ["molecular_assembler"],
+      "items": ["ic2additions:irradiant_uranium_ingot:0", "ic2additions:irradiant_glass_pane:0", "ic2additions:mt_core:0", "ic2additions:sanarium:0"]
+    },
+    {
+      "id": "power",
+      "title": "Scale up your power",
+      "text": [
+        "Everything from here on is expensive. Upgrade to the mod's MFEs and transformers, and build better solar panels one tier at a time. The Radioisotope Thermoelectric Generator gives steady power from pellets."
+      ],
+      "machines": ["plasmatronmfe", "iv_transformer", "better_solar_panel", "hybrid_solar_panel", "rt_gen"],
+      "items": ["ic2additions:plasmatron_crystal:0"]
+    },
+    {
+      "id": "nuclear",
+      "title": "Go nuclear",
+      "text": [
+        "The Breeding Reactor and Neutron Irradiator make new isotopes, which become new fuel rods. The Leaching Vat and Alloy Melter help with materials.",
+        "Plan a reactor before building it. The Reactor Planner shows output, heat and cost, and has ready schemas for every fuel.",
+        "Nuclear materials are radioactive: wear a full hazmat suit when you carry them. Depleted rods can also set you on fire."
+      ],
+      "machines": ["breeding_reactor", "neutron_irradiator", "leaching_vat", "alloy_melter"],
+      "items": ["ic2additions:super_conductor:0", "ic2additions:nano_circuit:0", "ic2additions:lithium_rod:0"]
+    },
+    {
+      "id": "fusion",
+      "title": "Build the fusion complex",
+      "text": [
+        "Fusion is made of several multiblocks. Each machine page has a 3D build guide with the full material list. Check the totals first: they are large.",
+        "The Deuterium Tower makes Heavy Water, which a Chemistry Station turns into Deuterium. The Plasma Heater mixes Deuterium with Tritium into plasma. This wiki has no recipe that makes the Tritium fluid yet.",
+        "The Fusion Reactor burns plasma and gives PE. PE runs the Boiler, whose steam drives the Steam Turbine.",
+        "Before starting the reactor, insert its sheathing and make sure plasma and Coolant are flowing, or it explodes."
+      ],
+      "machines": ["deuterium_hatch", "plasma_heater_hatch", "fusion_reactor_hatch", "boiler_hatch", "steam_turbine"],
+      "items": ["ic2additions:sheathing_1:0"]
+    },
+    {
+      "id": "endgame",
+      "title": "Reach the endgame",
+      "text": [
+        "The Plasma Forge runs on PE and makes Tritanium and the Photon Crystal. These open the top tier: the Photon MFE, the UV Transformer and the Photonium Solar Panel."
+      ],
+      "machines": ["pe_forge", "photonmfe", "uv_transformer", "photonium_solar_panel"],
+      "items": ["ic2additions:tritanium_ingot:0", "ic2additions:photon_crystal:0"]
+    }
+  ],
+  "gear": "Better drills, vajras, armor, energy packs and weapons unlock as your materials improve. Each item page shows its recipe and stats."
+}

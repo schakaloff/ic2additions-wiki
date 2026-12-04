@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>/* hide the page for the moment it takes to put it in Russian, so English does not flash */
+    try { if ((localStorage.getItem('ic2a-lang') || (/^ru\b/i.test(navigator.language) ? 'ru' : 'en')) === 'ru') { const h = document.documentElement; h.className = 'translating'; setTimeout(() => { h.className = ''; }, 3000); } } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <link rel="stylesheet" href="/src/styles/reactor.css">
+  <title>Reactor Planner · IC2Additions Wiki</title>
+  <meta name="description" content="Design a nuclear reactor with any IC2 Additions fuel, simulate its heat and EU output, and see what it costs to build.">
+</head>
+<body data-hot="false">
+  <header class="site">
+    <a class="site-name" href="./"><img src="/logo-wide.png" alt="IC2Additions Wiki" width="102" height="44"></a>
+    <nav aria-label="Main"><a href="./">Getting Started</a> <a href="machines.html">Machines</a> <a href="items.html">Items</a> <a href="reactor.html" aria-current="page">Reactor Planner</a></nav>
+  </header>
+  <main class="shell">
+    <div class="recipes-head">
+      <div>
+        <h1 class="page-h">Reactor Planner</h1>
+        <p class="count">Build a nuclear reactor with any of the mod's fuels, normal or Gold-250. Each fuel keeps its own layout.</p>
+      </div>
+    </div>
+    <div class="groups" id="groups" role="group" aria-label="Isotope group"></div>
+    <div class="modes" id="modes" role="group" aria-label="Fuel"></div>
+
+    <section class="panel" aria-labelledby="build-h">
+      <h2 id="build-h">Your reactor</h2>
+      <div class="planner">
+        <div class="builder">
+          <div class="build-top">
+            <div class="core-scroll"><div class="core" id="core" role="group" aria-label="Reactor grid"></div></div>
+            <div class="parts">
+              <div id="palette"></div>
+              <p class="part-info" id="part-info" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="heat-main hot-only" role="group" aria-labelledby="heat-h">
+            <h3 id="heat-h">Heat bar</h3>
+            <div class="heat-bar">
+              <div class="zones" id="zones" aria-hidden="true"></div>
+              <input type="range" id="heat-range" min="0" step="100" aria-label="Hull heat">
+            </div>
+            <div class="ticks" id="ticks" aria-hidden="true"></div>
+            <div class="heat-steps" id="heat-steps" role="group" aria-label="Set or nudge hull heat"></div>
+            <p class="zone-now" id="zone-now"></p>
+            <p class="drain" id="heat-drain" role="status" hidden></p>
+            <dl class="tiles" id="heat-tiles" aria-live="polite"></dl>
+            <p class="hint" id="heat-intro"></p>
+          </div>
+          <div class="controls">
+            <label>Chambers <select id="chambers"></select></label>
+            <label>Starting hull heat <input id="start-heat" type="number" min="0" max="50000" step="500" inputmode="numeric"></label>
+            <button type="button" class="btn" id="undo">Undo</button>
+            <label>Load a schema <select id="schema"></select></label>
+            <button type="button" class="btn" id="clear">Clear grid</button>
+          </div>
+          <p class="scheme-note" id="scheme-note" hidden></p>
+          <p class="hint">Pick a part, then click a slot to place it. Click it again, or right-click, to empty the slot. The bar under a part shows how close it came to breaking.</p>
+        </div>
+        <aside class="results" aria-label="Simulation results" aria-live="polite">
+          <div id="results"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="data-h">
+      <h2 id="data-h">Reactor data</h2>
+      <p class="none" id="data-empty">Add a fuel rod to see its numbers.</p>
+      <div id="data-body">
+        <dl class="tiles" id="data-tiles"></dl>
+
+        <h3>One fuel cycle, second by second</h3>
+        <div class="replay">
+          <button type="button" class="btn" id="play">▶ Play</button>
+          <button type="button" class="btn" data-jump="start">Start</button>
+          <button type="button" class="btn" data-jump="trouble" id="jump-trouble">First problem</button>
+          <button type="button" class="btn" data-jump="end">End</button>
+          <button type="button" class="btn" id="peak-view">Show peaks</button>
+          <input type="range" id="time-range" min="0" step="1" aria-label="Time in the fuel cycle">
+          <output id="time-now"></output>
+        </div>
+        <p class="hint">Drag the slider or click a chart: the grid above shows every part's heat at that moment.</p>
+        <div class="charts-two">
+          <figure class="chart" id="chart-eu"></figure>
+          <figure class="chart" id="chart-hull"></figure>
+        </div>
+
+        <h3>Your fuel rods</h3>
+        <div class="table-scroll" id="rod-table"></div>
+      </div>
+
+      <div class="hot-only">
+        <h3>Output at each hull heat</h3>
+        <figure class="chart curve" id="chart-curve"></figure>
+        <details class="table-more"><summary>Table: output at each hull heat</summary><div class="table-scroll" id="heat-table"></div></details>
+      </div>
+
+      <h3 id="ref-h">What one rod gives</h3>
+      <p class="hint" id="ref-note"></p>
+      <div class="table-scroll" id="ref-table"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="cost-h">
+      <h2 id="cost-h">What it costs</h2>
+      <div class="controls">
+        <label class="check"><input type="checkbox" id="with-hull" checked> Include the reactor and its chambers</label>
+        <span id="variants" class="variants"></span>
+      </div>
+      <div id="cost"></div>
+    </section>
+  </main>
+  <footer class="site foot">
+    <p>The simulator follows the reactor code of IndustrialCraft 2 2.8.221 in EU mode, with the redstone signal always on and IC2's default generator settings. Fluid-cooled reactors are not covered.</p>
+  </footer>
+  <script type="module" src="/src/reactor/planner.js"></script>
+</body>
+</html>

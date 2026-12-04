@@ -1,0 +1,41 @@
+# Items the reactor planner counts as raw materials (it does not break them down further).
+# One "modid:name:meta" per line. Every ore-dictionary ingot is raw automatically.
+minecraft:redstone:0
+minecraft:coal:0
+minecraft:dye:4          # lapis lazuli
+minecraft:diamond:0
+minecraft:glowstone_dust:0
+minecraft:stone:0
+minecraft:cobblestone:0
+minecraft:planks:0
+minecraft:log:0
+minecraft:glass:0
+minecraft:iron_ingot:0
+minecraft:gold_ingot:0
+ic2:fluid_cell:ic2coolant
+ic2:misc_resource:4      # sticky resin
+ic2:misc_resource:1      # iridium ore
+ic2:nuclear:1            # uranium-235 (centrifuge product)
+ic2:nuclear:2            # uranium-238 (centrifuge product)
+ic2:nuclear:3            # plutonium (centrifuge product)
+ic2:nuclear:5            # tiny uranium-235
+ic2additions:plutonium_239:0
+ic2additions:plutonium_240:0
+ic2additions:americium241_nugget:0          # Americium-241 Nugget
+ic2additions:americium242_nugget:0          # Americium-242 Nugget
+ic2additions:berkelium249_nugget:0          # Berkelium-249 Nugget
+ic2additions:berkelium250_nugget:0          # Berkelium-250 Nugget
+ic2additions:californium252_nugget:0        # Californium-252 Nugget
+ic2additions:curium242_nugget:0             # Curium-242 Nugget
+ic2additions:curium244_nugget:0             # Curium-244 Nugget
+ic2additions:neptunium237_nugget:0          # Neptunium-237 Nugget
+ic2additions:neptunium239_nugget:0          # Neptunium-239 Nugget
+ic2additions:plutonium238_nugget:0          # Plutonium-238 Nugget
+ic2additions:plutonium239_nugget:0          # Plutonium-239 Nugget
+ic2additions:plutonium240_nugget:0          # Plutonium-240 Nugget
+ic2additions:thorium232_nugget:0            # Thorium-232 Nugget
+ic2additions:thorium_nugget:0               # Thorium Nugget
+ic2additions:uranium233_nugget:0            # Uranium-233 Nugget
+ic2additions:uranium_nugget:0               # Uranium Nugget
+ic2:nuclear:6                               # Tiny Pile of Uranium 238
+ic2:nuclear:7                               # Tiny Pile of Plutonium

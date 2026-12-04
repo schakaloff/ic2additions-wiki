@@ -1,0 +1,1104 @@
+[
+ {
+  "id": "advanced_assembler",
+  "block": "ic2additions:te:20",
+  "title": "Advanced Assembler",
+  "summary": "Builds machines and components that don't fit in a crafting grid.",
+  "description": "Load up to six items and, for some recipes, a fluid. Pick a recipe in the machine's GUI and feed it. Every recipe takes the same time and power; overclocker and transformer upgrades change both.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "3 (HV)"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "125 EU/t"
+   },
+   {
+    "label": "Time per craft",
+    "value": "5 s"
+   },
+   {
+    "label": "Energy per craft",
+    "value": "12,500 EU"
+   },
+   {
+    "label": "Fluid tank",
+    "value": "16,000 mB"
+   },
+   {
+    "label": "Upgrade slots",
+    "value": "4"
+   }
+  ],
+  "params": [],
+  "category": "assembly"
+ },
+ {
+  "id": "molecular_assembler",
+  "block": "ic2additions:te:18",
+  "title": "Molecular Assembler",
+  "summary": "Turns one item into another for a fixed amount of EU.",
+  "description": "Put one kind of item in and it is rebuilt into a different one. Each recipe has its own EU cost, paid from the machine's buffer.",
+  "stats": [
+   {
+    "label": "Cost",
+    "value": "Per recipe"
+   },
+   {
+    "label": "Input tier",
+    "value": "12 (any voltage)"
+   }
+  ],
+  "params": [
+   {
+    "field": "totalEU",
+    "label": "EU",
+    "kind": "eu"
+   }
+  ],
+  "category": "assembly"
+ },
+ {
+  "id": "breeding_reactor",
+  "block": "ic2additions:te:19",
+  "title": "Breeding Reactor",
+  "summary": "Breeds one item into another over time.",
+  "description": "Consumes one input item and an up-front amount of EU, then spends a recipe-specific time producing the output.",
+  "stats": [
+   {
+    "label": "Cost",
+    "value": "Per recipe"
+   },
+   {
+    "label": "Input tier",
+    "value": "12 (any voltage)"
+   }
+  ],
+  "params": [
+   {
+    "field": "totalEU",
+    "label": "EU",
+    "kind": "eu"
+   },
+   {
+    "field": "totalTime",
+    "label": "Time",
+    "kind": "ticks"
+   }
+  ],
+  "category": "assembly"
+ },
+ {
+  "id": "chemistry_station",
+  "block": "ic2additions:te:21",
+  "title": "Chemistry Station",
+  "summary": "Mixes items and fluids into new items and fluids.",
+  "description": "Takes up to three items and two fluids and returns up to three items and two fluids. Pick a recipe in the machine's GUI, then feed it.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "3 (HV)"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "125 EU/t"
+   },
+   {
+    "label": "Time per craft",
+    "value": "5 s"
+   },
+   {
+    "label": "Energy per craft",
+    "value": "12,500 EU"
+   },
+   {
+    "label": "Fluid tanks",
+    "value": "16,000 mB"
+   }
+  ],
+  "params": [],
+  "category": "crafting"
+ },
+ {
+  "id": "neutron_irradiator",
+  "block": "ic2additions:te:22",
+  "title": "Neutron Irradiator",
+  "summary": "Bombards an item with neutrons to transmute it.",
+  "description": "Each recipe needs EU, time, heat and water. Neutron reflectors raise the working heat and speed the machine up. Some recipes only produce their result by chance.",
+  "stats": [
+   {
+    "label": "Max heat",
+    "value": "10,000"
+   },
+   {
+    "label": "Water tank",
+    "value": "16,000 mB"
+   },
+   {
+    "label": "Input tier",
+    "value": "12 (any voltage)"
+   }
+  ],
+  "params": [
+   {
+    "field": "totalEU",
+    "label": "EU",
+    "kind": "eu"
+   },
+   {
+    "field": "totalTime",
+    "label": "Time",
+    "kind": "ticks"
+   },
+   {
+    "field": "heatPerTick",
+    "label": "Heat",
+    "kind": "heat"
+   },
+   {
+    "field": "waterPerTick",
+    "label": "Water",
+    "kind": "water"
+   }
+  ],
+  "category": "assembly"
+ },
+ {
+  "id": "advanced_centrifuge",
+  "block": "ic2additions:te:23",
+  "title": "Advanced Thermal Centrifuge",
+  "summary": "Separates one item into up to four products using heat.",
+  "description": "A recipe only yields output once the machine has reached its minimum heat. The machine heats itself when below the target, costing 1 EU per heat.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "3 (HV)"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "48 EU/t"
+   },
+   {
+    "label": "Time per craft",
+    "value": "25 s"
+   },
+   {
+    "label": "Energy per craft",
+    "value": "24,000 EU"
+   },
+   {
+    "label": "Max heat",
+    "value": "5,000"
+   }
+  ],
+  "params": [
+   {
+    "field": "minHeat",
+    "label": "Min heat",
+    "kind": "heat"
+   }
+  ],
+  "category": "crafting"
+ },
+ {
+  "id": "alloy_melter",
+  "block": "ic2additions:te:24",
+  "title": "Alloy Melter",
+  "summary": "Fuses two or three ingredients into one alloy.",
+  "description": "Combines the inputs into a single output item. Every recipe takes the same time and power.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "5 (IV)"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "64 EU/t"
+   },
+   {
+    "label": "Time per craft",
+    "value": "5 s"
+   },
+   {
+    "label": "Energy per craft",
+    "value": "6,400 EU"
+   }
+  ],
+  "params": [],
+  "category": "crafting"
+ },
+ {
+  "id": "electrolyzer_new",
+  "block": "ic2additions:te:32",
+  "title": "Electrolyzer",
+  "summary": "Splits one fluid into up to five fluids.",
+  "description": "Pumps a fluid in and returns its components in separate output tanks. Every recipe takes the same time and power.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "4 (EV)"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "144 EU/t"
+   },
+   {
+    "label": "Time per craft",
+    "value": "5 s"
+   },
+   {
+    "label": "Energy per craft",
+    "value": "14,400 EU"
+   },
+   {
+    "label": "Fluid tanks",
+    "value": "16,000 mB"
+   }
+  ],
+  "params": [],
+  "category": "crafting"
+ },
+ {
+  "id": "leaching_vat",
+  "block": "ic2additions:te:34",
+  "title": "Leaching Vat",
+  "summary": "Dissolves an item in a fluid to extract something new.",
+  "description": "Takes one item and, for most recipes, a fluid, and produces one item. Every recipe takes the same time and power.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "4 (EV)"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "200 EU/t"
+   },
+   {
+    "label": "Time per craft",
+    "value": "24 s"
+   },
+   {
+    "label": "Energy per craft",
+    "value": "96,000 EU"
+   },
+   {
+    "label": "Fluid tank",
+    "value": "16,000 mB"
+   }
+  ],
+  "params": [],
+  "category": "crafting"
+ },
+ {
+  "id": "plasmatronmfe",
+  "block": "ic2additions:te:1",
+  "title": "Plasmatron MFE",
+  "category": "storage",
+  "summary": "Stores EU and hands it out at its tier's rate.",
+  "description": "A large energy buffer. Connect cables to it like any IC2 storage block; it can also charge items placed inside.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "5"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "8,192 EU/t"
+   },
+   {
+    "label": "Storage",
+    "value": "160,000,000 EU"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "auratonmfe",
+  "block": "ic2additions:te:2",
+  "title": "Auraton MFE",
+  "category": "storage",
+  "summary": "Stores EU and hands it out at its tier's rate.",
+  "description": "A large energy buffer. Connect cables to it like any IC2 storage block; it can also charge items placed inside.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "6"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "32,768 EU/t"
+   },
+   {
+    "label": "Storage",
+    "value": "640,000,000 EU"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "quantummfe",
+  "block": "ic2additions:te:3",
+  "title": "Quantum MFE",
+  "category": "storage",
+  "summary": "Stores EU and hands it out at its tier's rate.",
+  "description": "A large energy buffer. Connect cables to it like any IC2 storage block; it can also charge items placed inside.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "7"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "131,072 EU/t"
+   },
+   {
+    "label": "Storage",
+    "value": "1,440,000,000 EU"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "photonmfe",
+  "block": "ic2additions:te:4",
+  "title": "Photon MFE",
+  "category": "storage",
+  "summary": "Stores EU and hands it out at its tier's rate.",
+  "description": "A large energy buffer. Connect cables to it like any IC2 storage block; it can also charge items placed inside.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "8"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "524,288 EU/t"
+   },
+   {
+    "label": "Storage",
+    "value": "2,140,000,000 EU"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "plasmatronm_chargepad",
+  "block": "ic2additions:te:5",
+  "title": "Chargepad (Plasmatron MFE)",
+  "category": "storage",
+  "summary": "Recharges the armor and items of whoever stands on it.",
+  "description": "An MFE with a charging pad on top. Step on it and every electric item in your armor and inventory is charged from its stored energy.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "5"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "8,192 EU/t"
+   },
+   {
+    "label": "Storage",
+    "value": "150,000,000 EU"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "auratonm_chargepad",
+  "block": "ic2additions:te:6",
+  "title": "Chargepad (Auraton MFE)",
+  "category": "storage",
+  "summary": "Recharges the armor and items of whoever stands on it.",
+  "description": "An MFE with a charging pad on top. Step on it and every electric item in your armor and inventory is charged from its stored energy.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "6"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "32,768 EU/t"
+   },
+   {
+    "label": "Storage",
+    "value": "650,000,000 EU"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "quantumm_chargepad",
+  "block": "ic2additions:te:7",
+  "title": "Chargepad (Quantum MFE)",
+  "category": "storage",
+  "summary": "Recharges the armor and items of whoever stands on it.",
+  "description": "An MFE with a charging pad on top. Step on it and every electric item in your armor and inventory is charged from its stored energy.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "7"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "131,072 EU/t"
+   },
+   {
+    "label": "Storage",
+    "value": "1,350,000,000 EU"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "photonm_chargepad",
+  "block": "ic2additions:te:8",
+  "title": "Chargepad (Photon MFE)",
+  "category": "storage",
+  "summary": "Recharges the armor and items of whoever stands on it.",
+  "description": "An MFE with a charging pad on top. Step on it and every electric item in your armor and inventory is charged from its stored energy.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "8"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "524,288 EU/t"
+   },
+   {
+    "label": "Storage",
+    "value": "2,100,000,000 EU"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "iv_transformer",
+  "block": "ic2additions:te:9",
+  "title": "IV Transformer",
+  "category": "storage",
+  "summary": "Moves energy between voltage levels.",
+  "description": "An IC2 transformer for the higher power tiers this mod adds. Use it to join cables of different tiers without blowing them up.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "5"
+   },
+   {
+    "label": "Max packet",
+    "value": "8,192 EU/t"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "ov_transformer",
+  "block": "ic2additions:te:10",
+  "title": "OV Transformer",
+  "category": "storage",
+  "summary": "Moves energy between voltage levels.",
+  "description": "An IC2 transformer for the higher power tiers this mod adds. Use it to join cables of different tiers without blowing them up.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "6"
+   },
+   {
+    "label": "Max packet",
+    "value": "32,768 EU/t"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "cv_transformer",
+  "block": "ic2additions:te:11",
+  "title": "CV Transformer",
+  "category": "storage",
+  "summary": "Moves energy between voltage levels.",
+  "description": "An IC2 transformer for the higher power tiers this mod adds. Use it to join cables of different tiers without blowing them up.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "7"
+   },
+   {
+    "label": "Max packet",
+    "value": "131,072 EU/t"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "uv_transformer",
+  "block": "ic2additions:te:12",
+  "title": "UV Transformer",
+  "category": "storage",
+  "summary": "Moves energy between voltage levels.",
+  "description": "An IC2 transformer for the higher power tiers this mod adds. Use it to join cables of different tiers without blowing them up.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "8"
+   },
+   {
+    "label": "Max packet",
+    "value": "524,288 EU/t"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "better_solar_panel",
+  "block": "ic2additions:te:13",
+  "title": "Better Solar Panel",
+  "category": "generation",
+  "summary": "Turns sunlight into EU.",
+  "description": "Produces EU while it can see the sky. The output below is at full sun.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "2"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "8 EU/t"
+   },
+   {
+    "label": "Storage",
+    "value": "16,000 EU"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "hybrid_solar_panel",
+  "block": "ic2additions:te:14",
+  "title": "Hybrid Solar Panel",
+  "category": "generation",
+  "summary": "Turns sunlight into EU.",
+  "description": "Produces EU while it can see the sky. The output below is at full sun.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "3"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "32 EU/t"
+   },
+   {
+    "label": "Storage",
+    "value": "64,000 EU"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "ultimate_solar_panel",
+  "block": "ic2additions:te:15",
+  "title": "Ultimate Solar Panel",
+  "category": "generation",
+  "summary": "Turns sunlight into EU.",
+  "description": "Produces EU while it can see the sky. The output below is at full sun.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "4"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "256 EU/t"
+   },
+   {
+    "label": "Storage",
+    "value": "256,000 EU"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "quantum_solar_panel",
+  "block": "ic2additions:te:16",
+  "title": "Quantum Solar Panel",
+  "category": "generation",
+  "summary": "Turns sunlight into EU.",
+  "description": "Produces EU while it can see the sky. The output below is at full sun.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "5"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "2,048 EU/t"
+   },
+   {
+    "label": "Storage",
+    "value": "2,048,000 EU"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "photonium_solar_panel",
+  "block": "ic2additions:te:17",
+  "title": "Photonium Solar Panel",
+  "category": "generation",
+  "summary": "Turns sunlight into EU.",
+  "description": "Produces EU while it can see the sky. The output below is at full sun.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "6"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "8,192 EU/t"
+   },
+   {
+    "label": "Storage",
+    "value": "8,192,000 EU"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "rt_gen",
+  "block": "ic2additions:te:26",
+  "title": "Radioisotope Thermoelectric Generator",
+  "category": "generation",
+  "summary": "Burns radioactive pellets for steady power.",
+  "description": "Takes up to six RTG pellets and generates EU for as long as they last. Each pellet kind has its own output and lifetime.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "5"
+   },
+   {
+    "label": "Pellet slots",
+    "value": "6"
+   },
+   {
+    "label": "Output per pellet",
+    "value": "0.5 – 128 EU/t"
+   },
+   {
+    "label": "Energy buffer",
+    "value": "20,000 EU"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "electric_heater",
+  "block": "ic2additions:te:27",
+  "title": "Electric Heater",
+  "category": "generation",
+  "summary": "Turns EU into heat for reactors and machines.",
+  "description": "An IC2 electric heater that also accepts this mod's coils. Each coil adds heat output, and better coils add more.",
+  "stats": [
+   {
+    "label": "IC2 coil",
+    "value": "10 heat/t"
+   },
+   {
+    "label": "Advanced coil",
+    "value": "20 heat/t"
+   },
+   {
+    "label": "Nano coil",
+    "value": "40 heat/t"
+   },
+   {
+    "label": "Quantum coil",
+    "value": "80 heat/t"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "digital_miner",
+  "block": "ic2additions:te:33",
+  "title": "Digital Miner",
+  "category": "utility",
+  "summary": "Scans an area for ore, then mines it.",
+  "description": "Run a scan first to see which ores are in range, then start a mining job. Scanning costs a large amount of EU.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "4 (EV)"
+   },
+   {
+    "label": "Energy storage",
+    "value": "4,000,000 EU"
+   },
+   {
+    "label": "Scan cost",
+    "value": "1,000,000 EU"
+   },
+   {
+    "label": "Scan speed",
+    "value": "4,096 blocks/t"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "electric_spawner",
+  "block": "ic2additions:te:25",
+  "title": "Electrical Spawner",
+  "category": "utility",
+  "summary": "Spawns mobs for EU.",
+  "description": "Spawns a small batch of mobs near itself on a timer. It stops when too many are nearby.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "4 (EV)"
+   },
+   {
+    "label": "Energy per spawn",
+    "value": "10,000 EU per mob"
+   },
+   {
+    "label": "Interval",
+    "value": "5 s"
+   },
+   {
+    "label": "Batch size",
+    "value": "3 – 4"
+   },
+   {
+    "label": "Spawn radius",
+    "value": "4 blocks"
+   },
+   {
+    "label": "Mob cap",
+    "value": "6"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "radiation_absorber",
+  "block": "ic2additions:te:28",
+  "title": "Radiation Absorber",
+  "category": "utility",
+  "summary": "Removes radiation from whoever stands on it.",
+  "description": "Stand on top of the block and it cures IC2 radiation once per pulse.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "3 (HV)"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "10 EU/t"
+   },
+   {
+    "label": "Energy storage",
+    "value": "10,000 EU"
+   },
+   {
+    "label": "Pulse interval",
+    "value": "1 s"
+   },
+   {
+    "label": "Radiation removed",
+    "value": "5 per pulse"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "bronze_barrel",
+  "block": "ic2additions:te:29",
+  "title": "Bronze Tank",
+  "category": "utility",
+  "summary": "Stores fluids.",
+  "description": "A fluid tank. Fill and empty it with cells, buckets or pipes.",
+  "stats": [
+   {
+    "label": "Capacity",
+    "value": "4,000 mB"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "iron_barrel",
+  "block": "ic2additions:te:30",
+  "title": "Iron Tank",
+  "category": "utility",
+  "summary": "Stores fluids.",
+  "description": "A fluid tank. Fill and empty it with cells, buckets or pipes.",
+  "stats": [
+   {
+    "label": "Capacity",
+    "value": "8,000 mB"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "steel_barrel",
+  "block": "ic2additions:te:31",
+  "title": "Steel Tank",
+  "category": "utility",
+  "summary": "Stores fluids.",
+  "description": "A fluid tank. Fill and empty it with cells, buckets or pipes.",
+  "stats": [
+   {
+    "label": "Capacity",
+    "value": "16,000 mB"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "fusion_reactor_hatch",
+  "block": "ic2additions:te:60",
+  "title": "Fusion Reactor Hatch",
+  "category": "fusion",
+  "summary": "The controller of the fusion reactor.",
+  "description": "Burns plasma to run the reactor. It needs a large one-time ignition charge, then keeps consuming plasma while the core heats up. Let the core overheat and the reactor fails.",
+  "stats": [
+   {
+    "label": "Ignition cost",
+    "value": "100,000,000 EU"
+   },
+   {
+    "label": "Plasma use",
+    "value": "5 mB/t"
+   },
+   {
+    "label": "Plasma tank",
+    "value": "32,000 mB"
+   },
+   {
+    "label": "Max core temperature",
+    "value": "3,600"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "plasma_heater_hatch",
+  "block": "ic2additions:te:65",
+  "title": "Plasma Heater",
+  "summary": "A multiblock heater that turns fluids into plasma.",
+  "description": "A multiblock heater that takes up to two fluids and heats them into one plasma fluid. It is part of the fusion reactor complex. Every recipe takes the same time and power.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "3 (HV)"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "128 EU/t"
+   },
+   {
+    "label": "Time per craft",
+    "value": "5 s"
+   },
+   {
+    "label": "Energy per craft",
+    "value": "12,800 EU"
+   },
+   {
+    "label": "Fluid tanks",
+    "value": "16,000 mB"
+   }
+  ],
+  "params": [],
+  "category": "fusion"
+ },
+ {
+  "id": "deuterium_hatch",
+  "block": "ic2additions:te:64",
+  "title": "Deuterium Hatch",
+  "category": "fusion",
+  "summary": "Turns water into heavy water, the first step to fusion fuel.",
+  "description": "A multiblock tower. Each cycle it turns water into heavy water. A Chemistry Station then turns heavy water into deuterium, one of the two gases for plasma.",
+  "stats": [
+   {
+    "label": "Power tier",
+    "value": "3 (HV)"
+   },
+   {
+    "label": "Energy per tick",
+    "value": "120 EU/t"
+   },
+   {
+    "label": "Time per cycle",
+    "value": "5 s"
+   },
+   {
+    "label": "Input per cycle",
+    "value": "5,000 mB water"
+   },
+   {
+    "label": "Output per cycle",
+    "value": "1,000 mB heavy water"
+   },
+   {
+    "label": "Tanks",
+    "value": "16,000 mB"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "boiler_hatch",
+  "block": "ic2additions:te:62",
+  "title": "Boiler Hatch",
+  "category": "fusion",
+  "summary": "Boils water into steam using plasma energy.",
+  "description": "A multiblock boiler. It is powered by PE from the fusion reactor, not by EU, and its steam feeds the steam turbine.",
+  "stats": [
+   {
+    "label": "PE use",
+    "value": "150 PE/t"
+   },
+   {
+    "label": "PE storage",
+    "value": "10,000"
+   },
+   {
+    "label": "Water use",
+    "value": "500 mB/t"
+   },
+   {
+    "label": "Steam output",
+    "value": "500 mB/t"
+   },
+   {
+    "label": "Tanks",
+    "value": "16,000 mB"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "steam_turbine",
+  "block": "ic2additions:te:63",
+  "title": "Steam Turbine",
+  "category": "fusion",
+  "summary": "Turns Ultraheated Steam into EU.",
+  "description": "A multiblock turbine that burns a little Ultraheated Steam each tick for a lot of EU. Get the steam from the Boiler Hatch and take the power out through a Universal Energy Channel.",
+  "stats": [
+   {
+    "label": "Ultraheated Steam use",
+    "value": "5 mB/t"
+   },
+   {
+    "label": "Production",
+    "value": "12,328 EU/t"
+   },
+   {
+    "label": "Internal tier",
+    "value": "3"
+   },
+   {
+    "label": "Energy storage",
+    "value": "25,000,000 EU"
+   },
+   {
+    "label": "Steam tank",
+    "value": "32,000 mB"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "pe_forge",
+  "block": "ic2additions:te:61",
+  "title": "Plasma Forge",
+  "summary": "A multiblock forge that crafts from up to twelve items using plasma energy.",
+  "description": "Built around a hatch and powered by plasma (PE) from the fusion reactor, not by EU. Each recipe has its own duration and PE draw, and some need a fluid.",
+  "stats": [
+   {
+    "label": "PE storage",
+    "value": "100,000"
+   },
+   {
+    "label": "Fluid tank",
+    "value": "16,000 mB"
+   }
+  ],
+  "params": [
+   {
+    "field": "duration",
+    "label": "Time",
+    "kind": "ticks"
+   },
+   {
+    "field": "pePerTick",
+    "label": "PE/t",
+    "kind": "pe"
+   }
+  ],
+  "category": "fusion"
+ },
+ {
+  "id": "universal_fluid_channel",
+  "block": "ic2additions:te:66",
+  "title": "Universal Fluid Channel",
+  "category": "fusion",
+  "summary": "Moves fluids in and out of a multiblock's hatch.",
+  "description": "Put it in the multiblock wall and connect pipes to it. It pushes incoming fluid into the hatch's input tanks and pulls products out, such as plasma from the Plasma Heater.",
+  "stats": [
+   {
+    "label": "Buffer",
+    "value": "1,000 mB"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "universal_energy_channel",
+  "block": "ic2additions:te:67",
+  "title": "Universal Energy Channel",
+  "category": "fusion",
+  "summary": "Connects a multiblock to the EU network.",
+  "description": "Accepts EU from cables for the Plasma Heater, the Deuterium Tower and the Fusion Reactor’s ignition, and emits the EU made by the Steam Turbine.",
+  "stats": [
+   {
+    "label": "Input tier",
+    "value": "12 (any voltage)"
+   },
+   {
+    "label": "Output tier",
+    "value": "6"
+   }
+  ],
+  "params": []
+ },
+ {
+  "id": "universal_plasma_acceptor",
+  "block": "ic2additions:te:68",
+  "title": "Universal Plasma Acceptor",
+  "category": "fusion",
+  "summary": "Receives PE for a multiblock.",
+  "description": "Put it in the multiblock wall and connect a PE cable. It forwards the plasma energy to the hatch it belongs to.",
+  "stats": [],
+  "params": []
+ },
+ {
+  "id": "fusion_reactor_pe_cable",
+  "block": "ic2additions:te:69",
+  "title": "Fusion Reactor PE Cable",
+  "category": "fusion",
+  "summary": "Carries plasma energy between the reactor and its machines.",
+  "description": "Links the fusion reactor to the Plasma Forge, Boiler Hatch and other PE users. It never pushes energy back into a source hatch.",
+  "stats": [
+   {
+    "label": "Max transfer",
+    "value": "10,000 PE/t"
+   }
+  ],
+  "params": []
+ }
+]

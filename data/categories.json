@@ -1,0 +1,32 @@
+[
+ {
+  "id": "crafting",
+  "title": "Crafting machines",
+  "blurb": "Take items and fluids in, give new ones out."
+ },
+ {
+  "id": "storage",
+  "title": "Energy storage",
+  "blurb": "MFEs, chargepads and transformers."
+ },
+ {
+  "id": "assembly",
+  "title": "Assemblers and reactors",
+  "blurb": "Build components and breed or irradiate materials."
+ },
+ {
+  "id": "generation",
+  "title": "Generation",
+  "blurb": "Solar panels, generators and heaters."
+ },
+ {
+  "id": "fusion",
+  "title": "Fusion reactor",
+  "blurb": "The multiblock complex around the reactor: hatches, plasma and power."
+ },
+ {
+  "id": "utility",
+  "title": "Utility",
+  "blurb": "Miners, spawners, tanks and other helpers."
+ }
+]
